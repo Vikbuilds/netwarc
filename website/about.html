@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About NetwArc</title>
+<meta name="description" content="Why we're building NetwArc, and the principles behind it: consent first, minimum sharing, and memory that belongs to you.">
+<meta property="og:title" content="About NetwArc">
+<meta property="og:description" content="Why we're building NetwArc, and the principles behind it: consent first, minimum sharing, and memory that belongs to you.">
+<meta name="theme-color" content="#F3F3F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D0E10" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.js"}}</script>
+<script src="assets/js/config.js"></script>
+</head>
+<body data-page="about">
+<div id="loader" aria-hidden="true">
+  <div class="w"><span class="o">NetwArc</span><span class="f" style="position:absolute;inset:0">Netw<b>Arc</b></span></div>
+  <div class="pc"><span id="pct">0%</span></div>
+</div>
+<div id="veil" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="vig"></div><div class="grain"></div>
+<div id="labels" aria-hidden="true"></div>
+<div id="card" aria-hidden="true"></div>
+
+<a class="sr" href="#main">Skip to content</a>
+<header class="top">
+  <a class="mark" href="index.html" aria-label="NetwArc home">Netw<b>Arc<svg viewBox="0 0 100 12" aria-hidden="true"><path d="M3 11 Q50 -5 97 11" fill="none" stroke="#3d6bff" stroke-width="2.2" stroke-linecap="round"/></svg></b></a>
+  <nav class="nav" aria-label="Main"><a href="about.html" aria-current="page">About</a><a href="problem.html">Problem</a><a href="solution.html">Solution</a></nav>
+  <div class="hright">
+    <button class="btn icon-btn" id="snd" type="button" aria-pressed="false" aria-label="Toggle ambient sound"><span class="bars"><i></i><i></i><i></i><i></i></span><span id="sndl" class="sr">Sound off</span></button>
+    <a class="btn primary" href="waitlist.html">Join the waitlist</a>
+    <button class="btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
+<div id="menu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+  <button class="btn" id="menuClose" type="button">Close</button>
+  <a href="index.html">Home<small>01</small></a><a href="about.html" aria-current="page">About<small>02</small></a><a href="problem.html">Problem<small>03</small></a><a href="solution.html">Solution<small>04</small></a><a href="waitlist.html">Waitlist<small>05</small></a>
+</div>
+<nav id="idx" aria-label="Pages"><a href="index.html"><span>Home</span><i></i></a><a href="about.html" aria-current="page"><span>About</span><i></i></a><a href="problem.html"><span>Problem</span><i></i></a><a href="solution.html"><span>Solution</span><i></i></a><a href="waitlist.html"><span>Waitlist</span><i></i></a>
+  <svg id="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" stroke="rgba(242,239,233,.14)"/><circle id="ringp" cx="22" cy="22" r="20" stroke="#3d6bff" stroke-dasharray="125.7" stroke-dashoffset="125.7" transform="rotate(-90 22 22)"/></svg>
+</nav>
+
+<main id="main">
+
+<section class="sec hero">
+  <p class="k" data-reveal><i></i>About NetwArc</p>
+  <h1 class="draw"><span class="o">We're building the layer after hello.</span><span class="f" aria-hidden="true">We're building the layer after hello.</span></h1>
+  <p class="lead" data-reveal>We meet people everywhere: at events, campuses, cafés, counters and online. Then their details scatter across five apps, and the context of why we met disappears.</p>
+  <p data-reveal>NetwArc is a consumer-first way to exchange who you are, decide what the other side receives, and remember every connection that follows.</p>
+</section>
+<section class="sec">
+  <p class="k" data-reveal><i></i>What we believe</p>
+  <h2 class="draw"><span class="o">Your information. Your permission.</span><span class="f" aria-hidden="true">Your information. Your permission.</span></h2>
+  <ul class="clean" data-reveal>
+    <li><b>01</b><span><strong>You decide what moves.</strong> Every share is chosen by you, field by field.</span></li>
+    <li><b>02</b><span><strong>Share the minimum.</strong> Only what the moment needs, never everything by default.</span></li>
+    <li><b>03</b><span><strong>Consent you can see.</strong> Who is asking, what for, and for how long, every time.</span></li>
+    <li><b>04</b><span><strong>We don't sell personal data.</strong> Monetising your information without consent is not our business.</span></li>
+    <li><b>05</b><span><strong>No app required on the other side.</strong> A connection shouldn't depend on both people installing something.</span></li>
+    <li><b>06</b><span><strong>Free for people.</strong> The basic experience stays free for individuals.</span></li>
+  </ul>
+</section>
+<section class="sec">
+  <p class="k" data-reveal><i></i>Why now</p>
+  <h2 class="draw"><span class="o">Identity got scattered. Memory can be rebuilt.</span><span class="f" aria-hidden="true">Identity got scattered. Memory can be rebuilt.</span></h2>
+  <p data-reveal>Your professional self lives on one platform, your social self on another, your number in a third. Meanwhile tapping to pay has become everyday behaviour in India, so tapping to share who you are can be just as natural, if it is built on consent.</p>
+  <p data-reveal>And for the first time, software can help us remember people by context (where we met, what we talked about) instead of by a name we have already forgotten.</p>
+</section>
+<section class="sec">
+  <p class="k" data-reveal><i></i>Where we are</p>
+  <h2 class="draw"><span class="o">Early, and building in the open.</span><span class="f" aria-hidden="true">Early, and building in the open.</span></h2>
+  <p data-reveal>NetwArc is at an early stage. We are designing it with professionals, founders, students and community organisers in Pune and Bengaluru. Everything on this site is a direction we are building toward, not a finished product.</p>
+  <a class="cta-ring" href="waitlist.html" data-reveal>Help shape it</a>
+</section>
+
+</main>
+
+<footer class="site">
+  <p class="big" aria-hidden="true">NetwArc</p>
+  <div class="fl">
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="problem.html">Problem</a><a href="solution.html">Solution</a><a href="waitlist.html">Join the waitlist</a>
+  </div>
+  <p hidden>Contact: <span data-contact></span></p>
+  <small>© <span id="yr">2026</span> NetwArc. Early-stage product: features described on this site are directions we are building toward, not finished products. People and details shown in examples are illustrative.</small>
+</footer>
+<script src="assets/js/site.js" defer></script>
+
+<script type="module" src="assets/js/scene.js"></script>
+</body>
+</html>

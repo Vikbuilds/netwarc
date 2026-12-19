@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The solution — NetwArc</title>
+<meta name="description" content="One tap to share, you choose what and for how long, and every connection remembered with its context. Product directions NetwArc is building toward.">
+<meta property="og:title" content="The solution — NetwArc">
+<meta property="og:description" content="One tap to share, you choose what and for how long, and every connection remembered with its context. Product directions NetwArc is building toward.">
+<meta name="theme-color" content="#F3F3F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D0E10" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.js"}}</script>
+<script src="assets/js/config.js"></script>
+</head>
+<body data-page="solution">
+<div id="loader" aria-hidden="true">
+  <div class="w"><span class="o">NetwArc</span><span class="f" style="position:absolute;inset:0">Netw<b>Arc</b></span></div>
+  <div class="pc"><span id="pct">0%</span></div>
+</div>
+<div id="veil" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="vig"></div><div class="grain"></div>
+<div id="labels" aria-hidden="true"></div>
+<div id="card" aria-hidden="true"></div>
+
+<a class="sr" href="#main">Skip to content</a>
+<header class="top">
+  <a class="mark" href="index.html" aria-label="NetwArc home">Netw<b>Arc<svg viewBox="0 0 100 12" aria-hidden="true"><path d="M3 11 Q50 -5 97 11" fill="none" stroke="#3d6bff" stroke-width="2.2" stroke-linecap="round"/></svg></b></a>
+  <nav class="nav" aria-label="Main"><a href="about.html">About</a><a href="problem.html">Problem</a><a href="solution.html" aria-current="page">Solution</a></nav>
+  <div class="hright">
+    <button class="btn icon-btn" id="snd" type="button" aria-pressed="false" aria-label="Toggle ambient sound"><span class="bars"><i></i><i></i><i></i><i></i></span><span id="sndl" class="sr">Sound off</span></button>
+    <a class="btn primary" href="waitlist.html">Join the waitlist</a>
+    <button class="btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
+<div id="menu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+  <button class="btn" id="menuClose" type="button">Close</button>
+  <a href="index.html">Home<small>01</small></a><a href="about.html">About<small>02</small></a><a href="problem.html">Problem<small>03</small></a><a href="solution.html" aria-current="page">Solution<small>04</small></a><a href="waitlist.html">Waitlist<small>05</small></a>
+</div>
+<nav id="idx" aria-label="Pages"><a href="index.html"><span>Home</span><i></i></a><a href="about.html"><span>About</span><i></i></a><a href="problem.html"><span>Problem</span><i></i></a><a href="solution.html" aria-current="page"><span>Solution</span><i></i></a><a href="waitlist.html"><span>Waitlist</span><i></i></a>
+  <svg id="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" stroke="rgba(242,239,233,.14)"/><circle id="ringp" cx="22" cy="22" r="20" stroke="#3d6bff" stroke-dasharray="125.7" stroke-dashoffset="125.7" transform="rotate(-90 22 22)"/></svg>
+</nav>
+
+<main id="main">
+
+<section class="sec hero">
+  <p class="k" data-reveal><i></i>The solution</p>
+  <h1 class="draw"><span class="o">Share what the moment needs.</span><span class="f" aria-hidden="true">Share what the moment needs.</span></h1>
+  <p class="lead" data-reveal>NetwArc brings identity, consent and connection memory together, so a hello can become a relationship without giving away more than you mean to.</p>
+  <p class="src" data-reveal>Everything on this page is a product direction we are building toward.</p>
+</section>
+<section class="sec">
+  <p class="k" data-reveal><i></i>01 · Connect</p>
+  <h2 class="draw"><span class="o">One tap. Nothing to install on their side.</span><span class="f" aria-hidden="true">One tap. Nothing to install on their side.</span></h2>
+  <p data-reveal>Tap a NetwArc card, ring or tag on someone's phone, or let them scan a QR code. They see exactly what you chose to share, even if they don't have the app. <span class="soon">In development</span></p>
+</section>
+<section class="sec">
+  <p class="k" data-reveal><i></i>02 · Control</p>
+  <h2 class="draw"><span class="o">You choose what travels.</span><span class="f" aria-hidden="true">You choose what travels.</span></h2>
+  <p data-reveal>Pick the layers of you that this moment needs, and how long the other side keeps access. Try it: watch them travel the arc.</p>
+  <div class="ctrl" data-reveal>
+    <p class="lab">Choose what travels to Meera</p>
+    <div class="chips" id="chips"></div>
+    <p class="lab">Access for</p>
+    <div class="seg" id="seg"><button type="button" aria-pressed="false" data-d="0.18">1 day</button><button type="button" aria-pressed="true" data-d="0.45">7 days</button><button type="button" aria-pressed="false" data-d="0.78">30 days</button><button type="button" aria-pressed="false" data-d="1">Until revoked</button></div>
+    <p class="out" id="out" aria-live="polite"></p>
+  </div>
+</section>
+<section class="sec">
+  <p class="k" data-reveal><i></i>03 · Remember</p>
+  <h2 class="draw"><span class="o">Every connection, with its context.</span><span class="f" aria-hidden="true">Every connection, with its context.</span></h2>
+  <p data-reveal>Who you met, where, when and why, kept with the person rather than lost in your memory. Point at any light to recall it.</p>
+</section>
+<section class="sec">
+  <p class="k" data-reveal><i></i>04 · Find</p>
+  <h2 class="draw"><span class="o">Search people by memory.</span><span class="f" aria-hidden="true">Search people by memory.</span></h2>
+  <p data-reveal>"The founder from the Pune meetup who talked about cold-chain logistics." Find people the way you actually remember them: by event, place, conversation or who introduced you. <span class="soon">Exploring</span></p>
+</section>
+<section class="sec">
+  <p class="k" data-reveal><i></i>05 · For businesses</p>
+  <h2 class="draw"><span class="o">Consent by design.</span><span class="f" aria-hidden="true">Consent by design.</span></h2>
+  <p data-reveal>When a shop, clinic or event asks for details, NetwArc shows the person who is asking, what is required versus optional, why, and for how long, then sends only what was approved. Faster than a form, and honest by default. <span class="soon">Exploring</span></p>
+  <a class="cta-ring" href="waitlist.html" data-reveal>Join the waitlist</a>
+</section>
+
+</main>
+
+<footer class="site">
+  <p class="big" aria-hidden="true">NetwArc</p>
+  <div class="fl">
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="problem.html">Problem</a><a href="solution.html">Solution</a><a href="waitlist.html">Join the waitlist</a>
+  </div>
+  <p hidden>Contact: <span data-contact></span></p>
+  <small>© <span id="yr">2026</span> NetwArc. Early-stage product: features described on this site are directions we are building toward, not finished products. People and details shown in examples are illustrative.</small>
+</footer>
+<script src="assets/js/site.js" defer></script>
+
+<script type="module" src="assets/js/scene.js"></script>
+</body>
+</html>

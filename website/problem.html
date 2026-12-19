@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The problem — NetwArc</title>
+<meta name="description" content="Networking has a memory problem. Identities are scattered, follow-ups fail in 48 hours, and the weak ties that matter most are the ones we forget.">
+<meta property="og:title" content="The problem — NetwArc">
+<meta property="og:description" content="Networking has a memory problem. Identities are scattered, follow-ups fail in 48 hours, and the weak ties that matter most are the ones we forget.">
+<meta name="theme-color" content="#F3F3F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D0E10" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.js"}}</script>
+<script src="assets/js/config.js"></script>
+</head>
+<body data-page="problem">
+<div id="loader" aria-hidden="true">
+  <div class="w"><span class="o">NetwArc</span><span class="f" style="position:absolute;inset:0">Netw<b>Arc</b></span></div>
+  <div class="pc"><span id="pct">0%</span></div>
+</div>
+<div id="veil" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="vig"></div><div class="grain"></div>
+<div id="labels" aria-hidden="true"></div>
+<div id="card" aria-hidden="true"></div>
+
+<a class="sr" href="#main">Skip to content</a>
+<header class="top">
+  <a class="mark" href="index.html" aria-label="NetwArc home">Netw<b>Arc<svg viewBox="0 0 100 12" aria-hidden="true"><path d="M3 11 Q50 -5 97 11" fill="none" stroke="#3d6bff" stroke-width="2.2" stroke-linecap="round"/></svg></b></a>
+  <nav class="nav" aria-label="Main"><a href="about.html">About</a><a href="problem.html" aria-current="page">Problem</a><a href="solution.html">Solution</a></nav>
+  <div class="hright">
+    <button class="btn icon-btn" id="snd" type="button" aria-pressed="false" aria-label="Toggle ambient sound"><span class="bars"><i></i><i></i><i></i><i></i></span><span id="sndl" class="sr">Sound off</span></button>
+    <a class="btn primary" href="waitlist.html">Join the waitlist</a>
+    <button class="btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
+<div id="menu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+  <button class="btn" id="menuClose" type="button">Close</button>
+  <a href="index.html">Home<small>01</small></a><a href="about.html">About<small>02</small></a><a href="problem.html" aria-current="page">Problem<small>03</small></a><a href="solution.html">Solution<small>04</small></a><a href="waitlist.html">Waitlist<small>05</small></a>
+</div>
+<nav id="idx" aria-label="Pages"><a href="index.html"><span>Home</span><i></i></a><a href="about.html"><span>About</span><i></i></a><a href="problem.html" aria-current="page"><span>Problem</span><i></i></a><a href="solution.html"><span>Solution</span><i></i></a><a href="waitlist.html"><span>Waitlist</span><i></i></a>
+  <svg id="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" stroke="rgba(242,239,233,.14)"/><circle id="ringp" cx="22" cy="22" r="20" stroke="#3d6bff" stroke-dasharray="125.7" stroke-dashoffset="125.7" transform="rotate(-90 22 22)"/></svg>
+</nav>
+
+<main id="main">
+
+<section class="sec hero">
+  <p class="k" data-reveal><i></i>The problem</p>
+  <h1 class="draw"><span class="o">Networking has a memory problem.</span><span class="f" aria-hidden="true">Networking has a memory problem.</span></h1>
+  <p class="lead" data-reveal>We have digitised the exchange of contact details. We have not reinvented what happens after it.</p>
+  <div class="hint" data-reveal><i></i>Watch the pieces drift</div>
+</section>
+<section class="sec">
+  <p class="k" data-reveal><i></i>01 · Scattered identity</p>
+  <h2 class="draw"><span class="o">You are five apps at once.</span><span class="f" aria-hidden="true">You are five apps at once.</span></h2>
+  <p data-reveal>A professional profile here, a social handle there, a number in your contacts, a portfolio link, an email. Meeting someone means spelling out each one and hoping they save the right thing.</p>
+</section>
+<section class="sec">
+  <p class="k" data-reveal><i></i>02 · The 48 hours after hello</p>
+  <h2 class="draw"><span class="o">Most connections fail after, not at, hello.</span><span class="f" aria-hidden="true">Most connections fail after, not at, hello.</span></h2>
+  <p data-reveal>The card goes into the wrong jacket. The contact is saved as "Priya Conference". The follow-up stays a good intention.</p>
+  <p data-reveal>It isn't carelessness. Memory research has long found that people learn someone's occupation more easily than their name, even when it is the same word (the "Baker/baker" effect). Names carry no context, so we lose them.</p>
+  <p class="src" data-reveal>Source: <a href="https://ans-names.pitt.edu/ans/article/download/1588/1587/3178" target="_blank" rel="noopener">Names journal review of name memory</a>, discussing McWeeny et al. (1987).</p>
+</section>
+<section class="sec">
+  <p class="k" data-reveal><i></i>03 · The cost</p>
+  <div class="num" data-reveal>20,000,000</div>
+  <p class="src" data-reveal style="margin-top:6px">people in a five-year LinkedIn experiment</p>
+  <h2 class="draw"><span class="o">The people we forget matter most.</span><span class="f" aria-hidden="true">The people we forget matter most.</span></h2>
+  <p data-reveal>In 2022, researchers from MIT, Stanford, Harvard and LinkedIn published a causal study in <em>Science</em>: <strong>moderately weak ties</strong> (people you share some, but not many, mutual connections with) produced the most job mobility.</p>
+  <p data-reveal>Those are exactly the relationships we are worst at keeping: met once, saved badly, never followed up.</p>
+  <p class="src" data-reveal>Source: <a href="https://pubmed.ncbi.nlm.nih.gov/36107999/" target="_blank" rel="noopener">Rajkumar et al., "A causal test of the strength of weak ties", Science, 2022</a>.</p>
+</section>
+<section class="sec">
+  <p class="k" data-reveal><i></i>04 · Oversharing</p>
+  <h2 class="draw"><span class="o">And we hand over more than we should.</span><span class="f" aria-hidden="true">And we hand over more than we should.</span></h2>
+  <p data-reveal>Shops, clinics, hotels and events ask for numbers, birthdays and addresses, often with no word on why, what is optional, or how long it will be kept. Then the marketing starts, and there is no easy way to see where your details went.</p>
+  <a class="cta-ring" href="solution.html" data-reveal>See how it could work</a>
+</section>
+
+</main>
+
+<footer class="site">
+  <p class="big" aria-hidden="true">NetwArc</p>
+  <div class="fl">
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="problem.html">Problem</a><a href="solution.html">Solution</a><a href="waitlist.html">Join the waitlist</a>
+  </div>
+  <p hidden>Contact: <span data-contact></span></p>
+  <small>© <span id="yr">2026</span> NetwArc. Early-stage product: features described on this site are directions we are building toward, not finished products. People and details shown in examples are illustrative.</small>
+</footer>
+<script src="assets/js/site.js" defer></script>
+
+<script type="module" src="assets/js/scene.js"></script>
+</body>
+</html>

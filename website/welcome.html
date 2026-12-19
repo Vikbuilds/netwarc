@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank you — NetwArc</title>
+<meta name="description" content="Join the NetwArc waitlist for early access and updates.">
+<meta property="og:title" content="Join the waitlist — NetwArc">
+<meta property="og:description" content="Join the NetwArc waitlist for early access and updates.">
+<meta name="theme-color" content="#F3F3F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D0E10" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.js"}}</script>
+<script src="assets/js/config.js"></script>
+</head>
+<body data-page="waitlist">
+<div id="loader" aria-hidden="true">
+  <div class="w"><span class="o">NetwArc</span><span class="f" style="position:absolute;inset:0">Netw<b>Arc</b></span></div>
+  <div class="pc"><span id="pct">0%</span></div>
+</div>
+<div id="veil" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="vig"></div><div class="grain"></div>
+<div id="labels" aria-hidden="true"></div>
+<div id="card" aria-hidden="true"></div>
+
+<a class="sr" href="#main">Skip to content</a>
+<header class="top">
+  <a class="mark" href="index.html" aria-label="NetwArc home">Netw<b>Arc<svg viewBox="0 0 100 12" aria-hidden="true"><path d="M3 11 Q50 -5 97 11" fill="none" stroke="#3d6bff" stroke-width="2.2" stroke-linecap="round"/></svg></b></a>
+  <nav class="nav" aria-label="Main"><a href="about.html">About</a><a href="problem.html">Problem</a><a href="solution.html">Solution</a></nav>
+  <div class="hright">
+    <button class="btn icon-btn" id="snd" type="button" aria-pressed="false" aria-label="Toggle ambient sound"><span class="bars"><i></i><i></i><i></i><i></i></span><span id="sndl" class="sr">Sound off</span></button>
+    <a class="btn primary" href="waitlist.html">Join the waitlist</a>
+    <button class="btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
+<div id="menu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+  <button class="btn" id="menuClose" type="button">Close</button>
+  <a href="index.html">Home<small>01</small></a><a href="about.html">About<small>02</small></a><a href="problem.html">Problem<small>03</small></a><a href="solution.html">Solution<small>04</small></a><a href="waitlist.html">Waitlist<small>05</small></a>
+</div>
+<nav id="idx" aria-label="Pages"><a href="index.html"><span>Home</span><i></i></a><a href="about.html"><span>About</span><i></i></a><a href="problem.html"><span>Problem</span><i></i></a><a href="solution.html"><span>Solution</span><i></i></a><a href="waitlist.html"><span>Waitlist</span><i></i></a>
+  <svg id="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" stroke="rgba(242,239,233,.14)"/><circle id="ringp" cx="22" cy="22" r="20" stroke="#3d6bff" stroke-dasharray="125.7" stroke-dashoffset="125.7" transform="rotate(-90 22 22)"/></svg>
+</nav>
+
+<main id="main">
+
+<section class="sec hero" style="max-width:calc(620px + 12vw)">
+  <p class="k" data-reveal><i></i>Thank you</p>
+  <h1 class="draw"><span class="o">You're in the story.</span><span class="f" aria-hidden="true">You're in the story.</span></h1>
+  <p class="lead" data-reveal>Your response is recorded. Here's what you can do next, in any order.</p>
+  <div class="cards" data-reveal style="max-width:900px;margin-top:8px">
+    <a class="card" href="#video"><h3>Watch the video</h3><p>Rewatch the 60-second NetwArc story.</p><span class="go">Play it →</span></a>
+    <a class="card" href="waitlist.html"><h3>Join the waitlist</h3><p>Optional. Get early access when NetwArc is ready.</p><span class="go">Join in 20 seconds →</span></a>
+    <a class="card" href="index.html"><h3>Explore NetwArc</h3><p>The problem, the solution and why we're building it.</p><span class="go">Explore the site →</span></a>
+  </div>
+</section>
+
+<section class="sec wide vid" id="video">
+  <p class="k" data-reveal><i></i>The 60-second story</p>
+  <h2 class="draw"><span class="o">Watch it again.</span><span class="f" aria-hidden="true">Watch it again.</span></h2>
+  <div class="vbox" data-reveal>
+    <video id="explainer" controls playsinline preload="metadata" poster="assets/video/netwarc-explainer-poster.jpg">
+      <source src="assets/video/netwarc-explainer.mp4" type="video/mp4">
+      <track kind="captions" src="assets/video/netwarc-explainer.vtt" srclang="en" label="English">
+      Your browser can't play this video. <a href="assets/video/netwarc-explainer.mp4">Download it instead</a>.
+    </video>
+  </div>
+  <p data-reveal style="margin-top:28px"><a class="btn primary" href="waitlist.html">Join the waitlist</a> &nbsp; <a class="btn" href="index.html">Explore NetwArc</a></p>
+</section>
+
+</main>
+
+<footer class="site">
+  <p class="big" aria-hidden="true">NetwArc</p>
+  <div class="fl">
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="problem.html">Problem</a><a href="solution.html">Solution</a><a href="waitlist.html">Join the waitlist</a>
+  </div>
+  <p hidden>Contact: <span data-contact></span></p>
+  <small>© <span id="yr">2026</span> NetwArc. Early-stage product: features described on this site are directions we are building toward, not finished products. People and details shown in examples are illustrative.</small>
+</footer>
+<script src="assets/js/site.js" defer></script>
+<script type="module" src="assets/js/scene.js"></script>
+</body>
+</html>

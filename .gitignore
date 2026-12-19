@@ -1,0 +1,6 @@
+android/build/
+*.keystore
+*.jks
+*.idsig
+.DS_Store
+__pycache__/
