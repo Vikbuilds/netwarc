@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>NetwArc app prototype</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NetwArc">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="claude:search" content="A clickable mobile app prototype for a consent-first networking and identity app. Home is a living, breathing colour field of your relationships with a swipeable deck of next moves; a Circle tab toggles between an orbit map and a list. It also has a nearby radar, tap and QR sharing, a consent ledger, an identity wallet, profile imports, a lead pipeline with CRM sync, productivity tools and a portfolio. Calm warm-white interface with ink type and one lime accent, with a dark mode.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -1282,8 +1288,9 @@ function drawTour(el,st){const ph=$('#ph').getBoundingClientRect(),r=el.getBound
 function endTour(){TRT.forEach(clearTimeout);TR=null;const o=$('#tour');o.className='';o.innerHTML='';S.toured=1;save();tab('pulse');if(S.seenVer!==APPV)setTimeout(whatsNew,500)}
 
 /* ================= WHAT'S NEW ================= */
-const APPV='0.16';
+const APPV='0.17';
 const CHANGES=[
+ {v:'0.17',d:'20 Dec 2026',t:'Use it like an app, without installing',n:['Open the web version in your phone’s browser and add it to your home screen: it opens full screen, with no browser bars, like an installed app','Your data stays inside that browser only; nothing is uploaded'],b:'Trying the app meant installing an APK.'},
  {v:'0.16',d:'19 Dec 2026',t:'Wave with a reason',n:['Waving at someone at an event or on Radar now asks why: Investment, Hiring, Partnership, Mentorship, Sales or Just say hi, plus a short note','Attach one thing, like a pitch deck, prototype or case study, from your Portfolio or as a link','They see your reason and can preview the attachment before deciding; on accept you connect and they get the card you chose','Waves live in Inbox › Waves: reply to waves sent to you, withdraw ones you sent, and choose who can wave at you with attachments','To keep it calm: 5 attachment waves a day on Free, one wave per person until they reply, no “opened” receipts'],b:'A wave said nothing about why someone wanted to connect.'},
  {v:'0.15',d:'19 Dec 2026',t:'Easier to find event circles',n:['Pick a circle in Orbit and a button opens it right there; for event circles it opens “People I met · Everyone here”','Convergence 2026 now shows as a hosted event circle on phones that already had the app'],b:'The People I met / Everyone switch was hard to find, and phones with older saved data didn’t show it.'},
  {v:'0.14',d:'19 Dec 2026',t:'Event circles and your circles inside them',n:['Circles made by an event host (like Convergence 2026, joined by scanning the entry QR) are marked “Hosted” and show how many attendees are there','Switch between “People I met” and “Everyone here” to see only the people you actually connected with, out of thousands','Create your own private circles inside an event circle, e.g. “Investors to follow up”, from the people you met there'],b:'An event circle mixed everyone together, with no way to see just the people you met.'},
