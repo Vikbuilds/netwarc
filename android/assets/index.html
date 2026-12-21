@@ -989,7 +989,7 @@ function obDone(){S.onb=true;S.seenPulse=1;$('#onb').classList.remove('on');OB=0
 /* ================= ACTIONS ================= */
 const ACT={
  back,close:closeSheet,
- q0:()=>showQ(null),pickQ:(el,id)=>{closeSheet();showQ(id)},
+ q0:()=>showQ(null),pickQ:(el,id)=>{closeSheet();showQ(id)},tryIt:(el,sp)=>tryGo(sp),
  ctg:(el,v)=>{const [id,k]=v.split(':');CTG[id]=k;render(true)},
  subNew:(el,pid)=>evOpenSub(pid),
  subMake:(el,pid)=>{const n=($('#scn').value||'').trim();if(!n){toast('Give the circle a name');$('#scn').focus();return}const ids=[...document.querySelectorAll('.scp:checked')].map(x=>x.value);const host=C(pid);const cols=['#8A6CF0','#2FA37A','#E0A100','#3E8EF7','#D0457A'];const c={id:'s'+uid(),n,k:'Private',c:cols[S.circles.filter(x=>x.parent).length%cols.length],d:'Inside '+host.n,parent:pid};S.circles.push(c);ids.forEach(id=>{const p=P(id);if(p&&!p.ci.includes(c.id))p.ci.push(c.id)});save();closeSheet();toast(`“${n}” created with ${ids.length} ${ids.length===1?'person':'people'}`);go('circle',c.id)},
@@ -1289,8 +1289,9 @@ function drawTour(el,st){const ph=$('#ph').getBoundingClientRect(),r=el.getBound
 function endTour(){TRT.forEach(clearTimeout);TR=null;const o=$('#tour');o.className='';o.innerHTML='';S.toured=1;save();tab('pulse');if(S.seenVer!==APPV)setTimeout(whatsNew,500)}
 
 /* ================= WHAT'S NEW ================= */
-const APPV='0.18';
+const APPV='0.19';
 const CHANGES=[
+ {v:'0.19',d:'21 Dec 2026',t:'Try new features straight from What’s new',n:['Every change in What’s new now has a “Try it” button that takes you to the exact screen, for this version and earlier ones'],g:['tab:me'],b:'You could read about a new feature but had to hunt for where it lived.'},
  {v:'0.18',d:'21 Dec 2026',t:'For event organisers: partner plans, dashboard and Event Studio',n:['Plans now has “For event organisers”: Community (free), Partner (per event) and Partner Plus (yearly), with a free pilot offer','Partner dashboard: live check-ins, connections made, a shareable networking report, verified member badges, community circle and sponsor leads','Event Studio plans an event in five steps: find where your audience is, pick a venue, order swag (including NFC lanyards that tap to connect), choose the toolkit, get one quote','On work profiles, both live in Me under Work'],b:'NetwArc helped during an event but not with planning it or proving it worked.'},
  {v:'0.17',d:'20 Dec 2026',t:'Use it like an app, without installing',n:['Open the web version in your phone’s browser and add it to your home screen: it opens full screen, with no browser bars, like an installed app','Your data stays inside that browser only; nothing is uploaded'],b:'Trying the app meant installing an APK.'},
  {v:'0.16',d:'19 Dec 2026',t:'Wave with a reason',n:['Waving at someone at an event or on Radar now asks why: Investment, Hiring, Partnership, Mentorship, Sales or Just say hi, plus a short note','Attach one thing, like a pitch deck, prototype or case study, from your Portfolio or as a link','They see your reason and can preview the attachment before deciding; on accept you connect and they get the card you chose','Waves live in Inbox › Waves: reply to waves sent to you, withdraw ones you sent, and choose who can wave at you with attachments','To keep it calm: 5 attachment waves a day on Free, one wave per person until they reply, no “opened” receipts'],b:'A wave said nothing about why someone wanted to connect.'},
@@ -1309,12 +1310,24 @@ const CHANGES=[
  {v:'0.3',d:'17 Dec 2026',t:'Connect and Inbox',n:['Share, Scan and Radar live under the Connect button','Inbox for notes, plus email, WhatsApp, SMS and LinkedIn from any profile','“What’s this?” guide on Pulse'],b:'Radar had its own tab; messages were drafts you copied.'},
  {v:'0.2',d:'17 Dec 2026',t:'A calmer design',n:['Warm-white design with one lime accent, plus dark mode','Pulse home with a deck of your next moves','Orbit and List together in one Circle tab'],b:'Dark screens in the logo colours; Orbit and Circles were separate tabs.'},
  {v:'0.1',d:'17 Dec 2026',t:'First prototype',n:['Orbit home, Radar, tap and QR sharing','Consent ledger, identity wallet, personas','Leads, CRM sync and productivity tools'],b:'—'}];
+const TRY={'0.18':['plans:org','go:partner','go:studio','go:studio'],'0.16':['circle:conv:all','circle:conv:all','inbox:wave','inbox:wave',''],'0.15':['orbit:conv','circle:conv'],'0.14':['circle:conv','circle:conv:all','circle:conv'],'0.13':['tab:pulse',''],'0.12':['profiles','profiles','profiles'],'0.11':['profiles','profiles','profiles','profiles'],'0.10':['profiles','profiles','profiles'],'0.9':['orbit','orbit','profiles','profiles','settings','tab:pulse','tab:me'],'0.8':['events','events','profiles','go:transp','go:help']};
+const tryOf=(v,i)=>((v.g||TRY[v.v]||[])[i])||'';
+function tryGo(sp){closeSheet();const [k,a,b]=sp.split(':');
+ if(k==='go')go(a);else if(k==='tab')tab(a);
+ else if(k==='plans'){tab('me');PFOR=a||'you';ACT.shop(null,'plans')}
+ else if(k==='circle'){if(b)CTG[a]=b;go('circle',a)}
+ else if(k==='orbit'){tab('circles');if(a)ACT.cf(null,a)}
+ else if(k==='inbox'){IT=a;tab('inbox')}
+ else if(k==='profiles'){tab('me');setTimeout(()=>ACT.profOpen(),250)}
+ else if(k==='events'){tab('me');ACT.evGo(null,'find')}
+ else if(k==='settings')go('settings')}
+const tryBtn=sp=>sp?`<button class="btn sm" style="flex:none" data-act="tryIt" data-p="${sp}">Try it ${ic('chev',12)}</button>`:'';
 function whatsNew(){S.seenVer=APPV;save();const c=CHANGES[0];
  sheet(`<div class="row"><span class="tag a">Version ${c.v}</span><span class="t2">${c.d}</span></div><h3 style="margin-top:10px">${esc(c.t)}</h3>
- <div class="grp" style="margin-top:12px">${c.n.map(x=>`<div class="mi"><span class="ix" style="background:var(--acc);color:var(--ona)">${ic('spark',16)}</span><span class="grow">${esc(x)}</span></div>`).join('')}</div>
+ <div class="grp" style="margin-top:12px">${c.n.map((x,i)=>`<div class="mi"><span class="ix" style="background:var(--acc);color:var(--ona)">${ic('spark',16)}</span><span class="grow">${esc(x)}</span>${tryBtn(tryOf(c,i))}</div>`).join('')}</div>
  <div class="card" style="margin-top:12px;background:var(--s2);border:0;box-shadow:none"><div class="t2">Before</div><div style="font-size:14px">${esc(c.b)}</div></div>
  <div class="h3" style="font-size:17px">Earlier versions</div>
- ${CHANGES.slice(1).map(v=>`<details class="card" style="margin-bottom:8px;padding:12px 14px"><summary style="cursor:pointer;font-weight:600">v${v.v} · ${esc(v.t)}</summary><div style="margin-top:8px">${v.n.map(x=>`<div class="row" style="gap:8px;padding:3px 0;font-size:14px">${ic('check',15)}${esc(x)}</div>`).join('')}</div>${v.b!=='—'?`<div class="t2" style="margin-top:6px">Before: ${esc(v.b)}</div>`:''}</details>`).join('')}
+ ${CHANGES.slice(1).map(v=>`<details class="card" style="margin-bottom:8px;padding:12px 14px"><summary style="cursor:pointer;font-weight:600">v${v.v} · ${esc(v.t)}</summary><div style="margin-top:8px">${v.n.map((x,i)=>`<div class="row" style="gap:8px;padding:4px 0;font-size:14px;align-items:flex-start"><span style="flex:none;margin-top:1px">${ic('check',15)}</span><span class="grow">${esc(x)}</span>${tryBtn(tryOf(v,i))}</div>`).join('')}</div>${v.b!=='—'?`<div class="t2" style="margin-top:6px">Before: ${esc(v.b)}</div>`:''}</details>`).join('')}
  <button class="btn p w" style="margin-top:12px" data-act="close">Nice</button>`);const nb=document.querySelector('#nav .newdot');if(nb)nb.remove()}
 
 /* ================= FEATURE VIDEO ================= */
