@@ -255,6 +255,8 @@ const av=(p,s=42,ex='')=>`<div class="av" style="${ex}background:${ha(avc(p.id),
 
 /* ---------- icons (one stroke weight, rounded) ---------- */
 const IP={
+search:'<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
+play:'<rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10.5 5-3v9l-5-3"/>',
 pulse:'<path d="M2 12h4l2.5-6 4 12 2.5-6H22"/>',
 mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/>',
 info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
@@ -559,13 +561,14 @@ function flyTop(dir,then){const top=document.querySelector('#deck .mv[data-i="0"
 
 /* ================= CIRCLE (orbit + list) ================= */
 V.circles=()=>{const seg=`<div class="seg">${[['orbit','Orbit'],['list','List']].map(([k,l])=>`<button class="${O.cv===k?'on':''}" data-act="cv" data-p="${k}">${ic(k,16)}${l}</button>`).join('')}</div>`;
- const a=`<button class="ib" data-act="connect" data-p="scan" aria-label="Scan a QR code">${ic('scan',20)}</button><button class="ib" data-act="connect" data-p="radar" aria-label="Radar: people nearby">${ic('radar',20)}</button><button class="ib" data-act="newCircle" aria-label="New circle">${ic('plus',20)}</button>`;
+ const a=`<button class="ib" data-go="search" aria-label="Search people">${ic('search',20)}</button><button class="ib" data-act="connect" data-p="scan" aria-label="Scan a QR code">${ic('scan',20)}</button><button class="ib" data-act="connect" data-p="radar" aria-label="Radar: people nearby">${ic('radar',20)}</button><button class="ib" data-act="newCircle" aria-label="New circle">${ic('plus',20)}</button>`;
  if(O.cv==='list')return{t:'Circle',a,h:`<div class="pad">${seg}
   <button class="card row" data-go="people" style="width:100%;text-align:left;margin-top:14px"><span class="ix">${ic('me',18)}</span><span class="grow"><span class="t1">All connections</span><br><span class="t2">${S.people.length} people, across every circle</span></span>${ic('chev',16)}</button>
+  <button class="card row" data-go="search" style="width:100%;text-align:left;margin-top:10px"><span class="ix">${ic('search',18)}</span><span class="grow"><span class="t1">Search everyone</span><br><span class="t2">Your circles, event circles, people at your events, all of ${esc(bn())}</span></span>${ic('chev',16)}</button>
   <p class="t2" style="margin:14px 2px">Circles group people by where life connects you. Turn on Event mode and everyone you meet is filed in that circle automatically.</p>
-  ${S.circles.filter(c=>!c.parent||!C(c.parent)).flatMap(c=>[c,...S.circles.filter(x=>x.parent===c.id)]).map(c=>{const m=S.people.filter(p=>p.ci.includes(c.id));return `<button class="card" data-go="circle" data-p="${c.id}" style="width:100%;text-align:left;margin-bottom:10px;display:block;${c.parent?'margin-left:22px;width:calc(100% - 22px)':''}">
+  ${[['My circles',c=>!c.host&&!(c.parent&&(C(c.parent)||{}).host)],['Event circles',c=>c.host||(c.parent&&(C(c.parent)||{}).host)]].map(([ttl,fn])=>`<div class="h3">${ttl}</div>`+S.circles.filter(c=>!c.parent||!C(c.parent)).flatMap(c=>[c,...S.circles.filter(x=>x.parent===c.id)]).filter(fn).map(c=>{const m=S.people.filter(p=>p.ci.includes(c.id));return `<button class="card" data-go="circle" data-p="${c.id}" style="width:100%;text-align:left;margin-bottom:10px;display:block;${c.parent?'margin-left:22px;width:calc(100% - 22px)':''}">
    <div class="row"><span class="cd" style="width:12px;height:12px;background:${c.c}"></span><div class="grow"><div class="t1" style="font-size:16px">${esc(c.n)} ${c.host?'<span class="tag">Hosted</span>':''}${c.parent?'<span class="tag">Inside '+esc((C(c.parent)||{}).n||'')+'</span>':''} ${c.live?'<span class="tag a">● Event mode</span>':''}</div><div class="t2">${c.host?`You met ${m.length} of ${c.host.att.toLocaleString('en-IN')} here`:`${esc(c.k)} · ${m.length} people · ${m.filter(p=>warm(p)>=.6).length} close`}</div></div>
-   <div style="display:flex">${m.slice(0,4).map((p,i)=>`<div style="margin-left:${i?-10:0}px;border:2px solid var(--s1);border-radius:50%">${av(p,28)}</div>`).join('')}</div></div></button>`}).join('')}
+   <div style="display:flex">${m.slice(0,4).map((p,i)=>`<div style="margin-left:${i?-10:0}px;border:2px solid var(--s1);border-radius:50%">${av(p,28)}</div>`).join('')}</div></div></button>`}).join('')).join('')}
   <div class="t2" style="margin-top:6px">Sample people and circles for the prototype.</div></div>`};
  return{t:'Circle',a,full:1,h:`<div class="cw"><div style="padding:0 16px">${seg}
   <div class="chips" style="margin-top:12px">${[{id:'',n:'Everyone'},...S.circles].map(c=>`<button class="chip${(O.cf||'')===c.id?' on':''}" data-act="cf" data-p="${c.id}">${c.c?`<i class="cd" style="background:${c.c}"></i>`:''}${esc(c.n)}</button>`).join('')}</div></div>
@@ -803,11 +806,13 @@ V.me=()=>{const act=S.ledger.filter(l=>l.st==='active').length;
  <div class="h3">Privacy</div><div class="grp">
  ${mi('shield','Consent ledger','Who has what, until when','ledger',`<span class="tag k">${act} active</span>`)}
  ${mi('radar','Radar visibility',{off:'Off',circles:'My circles only',all:'Everyone nearby'}[S.radarVis],'radarhub')}
+ <button class="mi" data-act="discSheet"><span class="ix">${ic('search',18)}</span><span class="grow"><span style="font-weight:500">Who can find you in search</span><br><span class="t2">${{everyone:'Everyone on '+bn(),events:'People at my events',none:'No one'}[S.disc||'events']}</span></span>${ic('chev',16)}</button>
  ${mi('eye','Transparency','What we hold, why, and what changes if you revoke','transp',`<span class="tag">${DT.filter(d=>d.id!=='crm'||BIZ()).filter(DTon).length}/${DT.filter(d=>d.id!=='crm'||BIZ()).length} allowed</span>`)}</div>
  <div class="h3">${BIZ()?'Work · '+esc(S.acct.org):ENT()?esc(S.acct.org):'Stay in touch'}</div><div class="grp">
  ${BIZ()?mi('cal','Event Studio','Plan an event: audience, venue, swag, toolkit','studio')+mi('layers','Partner dashboard','Check-ins, connections made, reports, badges, sponsors','partner'):''}
  ${BIZ()?mi('leads','Leads & pipeline',`${S.people.filter(p=>p.stage).length} leads · ₹${(S.people.reduce((a,p)=>a+(p.stage&&p.stage!=='Won'?p.val:0),0)/1e5).toFixed(1)} L open`,'leads')+mi('plug','CRM & integrations',`${Object.values(S.integ).filter(Boolean).length} connected`,'integ'):''}
  ${mi('mail','Inbox',`${S.inbox.filter(m=>m.dir==='in'&&!m.r).length} unread notes`,'inbox')}
+ ${mi('cal','Meetings',`${(S.meets||[]).length} scheduled · Zoom, Meet, Teams, Webex`,'meets')}
  ${mi('tools','Productivity',`${S.tasks.filter(t=>!t.done).length} follow-ups · notes · scheduling`,'tools')}</div>
  <div class="h3">Shop</div><div class="grp">
  <button class="mi" data-act="shop" data-p="merch"><span class="ix">${ic('tap',18)}</span><span class="grow"><span style="font-weight:500">Cards, rings, tags & covers</span><br><span class="t2">Your design, your logo · from ₹349</span></span>${S.bag.length?`<span class="tag a">${S.bag.length} in bag</span>`:''}${ic('chev',16)}</button>
@@ -897,7 +902,7 @@ V.radarhub=()=>{O.cm='radar';return V.share()};
 /* ================= PERSON ================= */
 V.person=id=>{const p=P(id);if(!p)return V.pulse();ensureMo(p);const w=warm(p);const mine=S.ledger.find(l=>l.to===p.n&&l.st==='active');const notes=S.notes.filter(n=>n.p===id);
  const th=(S.inbox||[]).filter(m=>m.p===id);
- return{t:'',a:`<button class="ib" data-act="compose" data-p="${id}" aria-label="Message ${esc(first(p.n))}">${ic('mail',20)}</button>`,h:`<div class="pad">
+ return{t:'',a:`<button class="ib" data-act="meetNew" data-p="${id}" aria-label="Schedule a meeting with ${esc(first(p.n))}">${ic('cal',20)}</button><button class="ib" data-act="compose" data-p="${id}" aria-label="Message ${esc(first(p.n))}">${ic('mail',20)}</button>`,h:`<div class="pad">
  <div style="text-align:center">${av(p,88,'margin:0 auto;')}<div style="font-size:30px;font-weight:700;letter-spacing:-.035em;margin-top:12px;line-height:1.05">${esc(p.n)}</div><div class="t2" style="font-size:14.5px;margin-top:2px">${esc(p.r)} · ${esc(p.c)}</div>
  <div class="chips wrap" style="justify-content:center;margin-top:12px;gap:6px">${p.ci.map(c=>C(c)).filter(Boolean).map(c=>`<span class="tag"><i class="cd" style="background:${c.c}"></i>${esc(c.n)}</span>`).join('')}<span class="tag">via ${esc(p.via==='qr'?'QR':p.via)}</span></div></div>
  <div class="card" style="margin-top:18px"><div class="row"><span class="mk hot">${ic('spark',14)} Why you met</span><span class="grow"></span><span class="sim">AI summary · simulated</span></div>
@@ -1289,8 +1294,9 @@ function drawTour(el,st){const ph=$('#ph').getBoundingClientRect(),r=el.getBound
 function endTour(){TRT.forEach(clearTimeout);TR=null;const o=$('#tour');o.className='';o.innerHTML='';S.toured=1;save();tab('pulse');if(S.seenVer!==APPV)setTimeout(whatsNew,500)}
 
 /* ================= WHAT'S NEW ================= */
-const APPV='0.20';
+const APPV='0.21';
 const CHANGES=[
+ {v:'0.21',d:'23 Dec 2026',t:'Search everyone, meet online',n:['Search anyone from Circle: your circles, event circles, people at your events, or anyone on NetwArc who chose to be findable','People you’re not connected to show only their public card, with Wave to connect','Circle › List now separates My circles from Event circles','Choose who can find you in search: everyone, people at your events, or no one','Schedule a meeting from anyone’s card: NetwArc Meet, Zoom, Google Meet, Teams or Webex','Connect meeting apps so people’s cards show next to their names in calls, and swap cards with everyone in the call','Save an online call or event as a circle'],g:['go:search','go:search','list','tab:me','go:meets','ct:meet','go:call'],b:'You could only find people you had already met, and online meetings weren’t part of NetwArc.'},
  {v:'0.20',d:'23 Dec 2026',t:'Ten ways for organisers to pay',n:['Plans › For event organisers now has “Choose how you pay”: freemium, per event, per attendee, annual, ticket revenue share, sponsor-funded, pay per result, hardware bundle, enterprise and pilot','Pick your kind of organiser (school, conference, community, accelerator, student club, company) to see the models that fit you best','Move the sliders for attendees, events a year and ticket price, and every model shows a sample price for your events','Each way to pay lists exactly what you get with it'],g:['plans:org','plans:org','plans:org','plans:org'],b:'Organisers saw three fixed plans with no way to match how they actually buy.'},
  {v:'0.19',d:'21 Dec 2026',t:'Try new features straight from What’s new',n:['Every change in What’s new now has a “Try it” button that takes you to the exact screen, for this version and earlier ones'],g:['tab:me'],b:'You could read about a new feature but had to hunt for where it lived.'},
  {v:'0.18',d:'21 Dec 2026',t:'For event organisers: partner plans, dashboard and Event Studio',n:['Plans now has “For event organisers”: Community (free), Partner (per event) and Partner Plus (yearly), with a free pilot offer','Partner dashboard: live check-ins, connections made, a shareable networking report, verified member badges, community circle and sponsor leads','Event Studio plans an event in five steps: find where your audience is, pick a venue, order swag (including NFC lanyards that tap to connect), choose the toolkit, get one quote','On work profiles, both live in Me under Work'],b:'NetwArc helped during an event but not with planning it or proving it worked.'},
@@ -1321,7 +1327,9 @@ function tryGo(sp){closeSheet();const [k,a,b]=sp.split(':');
  else if(k==='inbox'){IT=a;tab('inbox')}
  else if(k==='profiles'){tab('me');setTimeout(()=>ACT.profOpen(),250)}
  else if(k==='events'){tab('me');ACT.evGo(null,'find')}
- else if(k==='settings')go('settings')}
+ else if(k==='settings')go('settings');
+ else if(k==='ct'){CT=a;go('connectors')}
+ else if(k==='list'){O.cv='list';tab('circles')}}
 const tryBtn=sp=>sp?`<button class="btn sm" style="flex:none" data-act="tryIt" data-p="${sp}">Try it ${ic('chev',12)}</button>`:'';
 function whatsNew(){S.seenVer=APPV;save();const c=CHANGES[0];
  sheet(`<div class="row"><span class="tag a">Version ${c.v}</span><span class="t2">${c.d}</span></div><h3 style="margin-top:10px">${esc(c.t)}</h3>
@@ -1424,8 +1432,12 @@ V.connectors=()=>{const ai=S.ai||(S.ai={on:{},scopes:{read:1,draft:1,tasks:1,sen
   <div class="grp">${SRCAPPS.map(([k,n,d])=>{const done=im.find(x=>x.k===k);return `<div class="mi"><span class="ix" style="font-weight:700">${n[0]}</span><span class="grow"><span style="font-weight:500">${n}</span><br><span class="t2">${done?`Imported ${done.n} contacts · ${fmtT(done.ts)}`:d}</span></span>${done?'<span class="tag ok">Done</span>':`<button class="btn sm p" data-act="srcImp" data-p="${k}">Import</button>`}</div>`}).join('')}</div>
   <p class="t2" style="margin-top:12px">Where an app offers a direct connection, you sign in to it and pick what to bring. Some apps don’t allow this; the file option above always works.</p>`;
  const pv=CT==='prof'?V.imports():null;
- return{t:'Connectors',h:`<div class="pad" style="padding-bottom:0"><div class="seg">${[['prof','Profiles'],['ai','AI assistants'],['imp','Contacts']].map(([k,l])=>`<button class="${CT===k?'on':''}" data-act="ct" data-p="${k}">${l}</button>`).join('')}</div></div>`+(pv?'<div style="margin-top:10px">'+pv.h+'</div>':`<div class="pad"><div style="margin-top:14px">${CT==='ai'?aiH:imH}</div></div>`),
+ return{t:'Connectors',h:`<div class="pad" style="padding-bottom:0"><div class="seg">${[['prof','Profiles'],['ai','AI'],['imp','Contacts'],['meet','Meetings']].map(([k,l])=>`<button class="${CT===k?'on':''}" data-act="ct" data-p="${k}">${l}</button>`).join('')}</div></div>`+(pv?'<div style="margin-top:10px">'+pv.h+'</div>':`<div class="pad"><div style="margin-top:14px">${CT==='ai'?aiH:CT==='meet'?meetH():imH}</div></div>`),
  after:()=>{if(pv&&pv.after)pv.after();const f=$('#impf');if(f)f.onchange=()=>importFile(f.files[0])}}};
+function meetH(){const M=S.mapps||{};return `<div class="card" style="background:var(--s2);border:0;box-shadow:none"><div class="t1">Your card in every meeting</div><p class="t2" style="margin:6px 0 0">Connect your meeting apps. In calls and online events, people’s ${esc(bn())} cards show in a side panel next to their names, and you can connect without leaving the call.</p></div>
+ <div class="h3">Meeting apps <span class="sim">Simulated</span></div><div class="grp">${MAPPS.map(([k,n,c])=>`<div class="mi"><span class="ix" style="background:${c};color:#fff;font-weight:700">${n[0]}</span><span class="grow"><span style="font-weight:500">${n}</span><br><span class="t2">${M[k]?'Connected · cards show in calls':'Side panel and scheduling'}</span></span><input type="checkbox" class="sw" data-act="mappOn" data-p="${k}" ${M[k]?'checked':''} aria-label="Connect ${n}"></div>`).join('')}</div>
+ <button class="btn p w" style="margin-top:12px" data-act="mtCall">${ic('play',16)}See it inside a call</button><button class="btn w" style="margin-top:8px" data-go="meets">${ic('cal',16)}Your meetings</button>
+ <p class="t2" style="margin-top:10px">Works through each app’s official side-panel and calendar integrations, which needs a partnership with them. Online events can become circles, just like in-person ones.</p>`}
 function parseCSV(t){const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"')q=true;else if(ch===','){r.push(c);c=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;r.push(c);rows.push(r);r=[];c=''}else c+=ch}if(c||r.length){r.push(c);rows.push(r)}return rows.filter(x=>x.some(v=>v.trim()))}
 function importFile(file){if(!file)return;if(/\.vcf$/i.test(file.name)||/vcard/.test(file.type))return importVcf(file);
  const rd=new FileReader();rd.onload=()=>{const R=parseCSV(String(rd.result));if(R.length<2)return toast('No rows found in that file');const H=R[0].map(h=>h.toLowerCase().trim());
@@ -1761,6 +1773,77 @@ function payModels(){const rec=(PTYPES.find(x=>x[0]===PM.ty)||[0,0,[]])[2];
  ${PM.pick?`<button class="btn p w" style="margin-top:12px" data-act="ppPick" data-p="${PM.pick==='pilot'||PM.pick==='free'?'partner':'plus'}">Talk to us about ${esc((PMODELS.find(x=>x[0]===PM.pick)||[])[1]||'')}</button>`:''}
  <p class="t2" style="margin-top:10px">Sample prices to test in pilots. Whatever you pick, attendees never pay to connect, and consent features are never behind a paywall.</p>
  <div class="h3">What each level includes</div>`}
+
+/* ---------- search everyone + online meetings ---------- */
+const WORLD=['Aisha Khan|Head of design|Notion|London','Carlos Mendes|Founder|Paykit|São Paulo','Mei Lin|Product lead|Grab|Singapore','Daniel Okafor|VC partner|Lagos Ventures|Lagos','Priya Natarajan|CTO|Healthify|Bengaluru','Tom Becker|Engineering manager|Spotify|Berlin','Sofia Rossi|Community lead|Figma|Milan','Hiro Tanaka|Founder|Kumo AI|Tokyo','Ananya Kulkarni|PM|Zepto|Mumbai','James Carter|Angel investor||San Francisco','Leila Haddad|Growth lead|Careem|Dubai','Rahul Deshpande|Founder|Ledgerline|Pune','Emma Wilson|Design researcher|Monzo|London','Arjun Reddy|Student|IIT Madras|Chennai','Nadia Rahman|Ops lead|bKash|Dhaka','Vikram Joshi|Sales head|Freshworks|Chennai','Chloe Martin|Event director|Web Summit|Lisbon','Omar Farouk|Founder|Souqly|Cairo','Isabel García|UX lead|Glovo|Barcelona','Kunal Bhatia|Investor|Accel|Bengaluru','Grace Lee|PM|Canva|Sydney','Ravi Shankar|Professor|IIM Bangalore|Bengaluru','Zara Ahmed|Founder|Threadly|Karachi','Lucas Silva|Data scientist|Nubank|São Paulo','Neha Agarwal|HR lead|Razorpay|Bengaluru','Ben Cohen|Founder|Tabula|Tel Aviv','Fatima Zahra|Marketing lead|Jumia|Casablanca','Siddharth Rao|Founder|Kitchen OS|Pune','Hannah Schmidt|Product designer|N26|Berlin','Ethan Brooks|Partner|Sequoia|Menlo Park']
+ .map((x,i)=>{const [n,r,c,city]=x.split('|');return {id:'ww'+i,n,r,c,city,mut:(i*7)%6}});
+let SQ='',SS='all';
+const isHosted=p=>p.ci.some(id=>(C(id)||{}).host);
+function srch(){const q=SQ.trim().toLowerCase();const hit=o=>!q||[o.n,o.r,o.c,o.city].join(' ').toLowerCase().includes(q);
+ const my=S.people.filter(p=>!isHosted(p)&&hit(p)),ev=S.people.filter(p=>isHosted(p)&&hit(p));
+ const conN=new Set(S.people.map(p=>p.n));const at=ATT.filter(a=>!conN.has(a.n)&&hit(a));const ww=WORLD.filter(w=>!conN.has(w.n)&&hit(w));
+ return {my,ev,at,ww}}
+const srRow=p=>`<button class="li" data-go="person" data-p="${p.id}">${av(p)}<div class="grow"><div class="t1">${esc(p.n)}</div><div class="t2">${esc(p.r)} · ${esc(p.c)}</div></div><span class="tag ok">${ic('check',12)} Connected</span></button>`;
+const wvState=id=>(S.waves||[]).find(x=>x.to===id&&x.st!=='withdrawn');
+const strRow=(a,ctx)=>{const w=wvState(a.id);return `<div class="li">${av({id:a.id,n:a.n},40)}<div class="grow"><div class="t1">${esc(a.n)}</div><div class="t2">${esc(a.r)}${a.c?' · '+esc(a.c):''}${a.city?' · '+esc(a.city):''}</div><div class="t2" style="font-size:12px">${ctx}</div></div>${w?`<span class="tag">${w.st==='accepted'?'Connected':'Waved'}</span>`:`<button class="btn sm" data-act="srWave" data-p="${a.id}">Wave</button>`}</div>`};
+V.search=()=>{const R=srch();const sc=[['all','All'],['my','My circles',R.my.length],['ev','Event circles',R.ev.length],['at','At my events',R.at.length],['ww','Everyone on '+bn(),R.ww.length]];
+ const sec=(k,t,sub,list,row)=>(SS==='all'||SS===k)?`<div class="h3">${t} · ${list.length}</div>${sub?`<p class="t2" style="margin:-4px 2px 8px">${sub}</p>`:''}<div class="grp">${list.length?list.slice(0,SS==='all'?4:60).map(row).join(''):'<div class="empty">No matches.</div>'}</div>${SS==='all'&&list.length>4?`<button class="btn sm w" style="margin-top:8px" data-act="ss" data-p="${k}">See all ${list.length}</button>`:''}`:'';
+ const evName=(S.circles.find(c=>c.host)||{}).n||'your events';
+ return{t:'Search',h:`<div class="pad"><input class="in" id="sq" type="search" placeholder="Search names, roles, companies, cities" value="${esc(SQ)}" aria-label="Search people" autofocus>
+ <div class="chips" style="margin-top:10px">${sc.map(([k,l,n])=>`<button class="chip${SS===k?' on':''}" data-act="ss" data-p="${k}">${l}${n!=null?' · '+n:''}</button>`).join('')}</div>
+ ${sec('my','My circles','People you connected with, in circles you made',R.my,srRow)}
+ ${sec('ev','Event circles','People you connected with at hosted events',R.ev,srRow)}
+ ${sec('at','At my events','Attended '+evName+' with you, not connected yet. Public card only.',R.at,a=>strRow(a,'At '+evName))}
+ ${sec('ww','Everyone on '+bn(),'Anyone who chose to be findable. You see their public card; they decide whether to connect.',R.ww,a=>strRow(a,a.mut?a.mut+' mutual connection'+(a.mut>1?'s':''):'No mutual connections'))}
+ <p class="t2" style="margin-top:14px">Sample people. Only people who allow it appear in search, and only their public card shows until you connect.</p></div>`,
+ after:()=>{const i=$('#sq');if(i){i.oninput=()=>{SQ=i.value;const p=i.selectionStart;render(true);const j=$('#sq');if(j){j.focus();try{j.setSelectionRange(p,p)}catch(e){}}}}}}};
+/* meeting apps */
+const MAPPS=[['zoom','Zoom','#2D8CFF'],['gmeet','Google Meet','#1E8E3E'],['teams','Microsoft Teams','#5B5FC7'],['webex','Webex','#0A7DB8'],['skype','Skype','#0078D4']];
+let MW2=null;
+function meetSheet(t){const M=S.mapps||{};MW2=MW2&&MW2.key===t.key?MW2:{key:t.key,name:t.name,app:'nw',dur:30,day:0,slot:null,agenda:''};const d=MW2;
+ const days=['Today','Tomorrow',...[2,3,4].map(i=>new Date(Date.now()+i*864e5).toLocaleDateString('en-IN',{weekday:'short',day:'numeric'}))];
+ const slots=['10:00','11:30','14:00','16:30','18:00'];const apps=[['nw',bn()+' Meet','#111214',1],...MAPPS.map(([k,n,c])=>[k,n,c,M[k]])];
+ sheet(`<div class="row" style="gap:12px">${av({id:t.key,n:t.name},44)}<div class="grow"><h3 style="margin:0">Meet ${esc(first(t.name))}</h3><div class="t2">They pick from your free times. Nothing is booked until they accept.</div></div></div>
+ <div class="f" style="margin-top:14px">Where</div><div class="grp">${apps.map(([k,n,c,on])=>`<button class="mi" data-act="mtApp" data-p="${k}" style="${d.app===k?'box-shadow:inset 0 0 0 2px var(--ink)':''}"><span class="ix" style="background:${c};color:#fff;font-weight:700">${n[0]}</span><span class="grow"><span style="font-weight:500">${n}</span><br><span class="t2">${k==='nw'?'Video call inside the app, no install':on?'Connected':'Connect in Me › Connectors › Meeting apps'}</span></span>${d.app===k?ic('check',18):''}</button>`).join('')}</div>
+ <div class="f" style="margin-top:12px">How long</div><div class="chips">${[15,30,45].map(m=>`<button class="chip${d.dur===m?' on':''}" data-act="mtDur" data-p="${m}">${m} min</button>`).join('')}</div>
+ <div class="f" style="margin-top:12px">Offer these times</div><div class="chips">${days.map((x,i)=>`<button class="chip${d.day===i?' on':''}" data-act="mtDay" data-p="${i}">${x}</button>`).join('')}</div>
+ <div class="chips wrap" style="margin-top:6px">${slots.map(s=>`<button class="chip${d.slot===s?' on':''}" data-act="mtSlot" data-p="${s}">${s}</button>`).join('')}</div>
+ <label class="f" for="mta">What it’s about</label><input class="in" id="mta" maxlength="120" placeholder="e.g. Walk you through our pilot results" value="${esc(d.agenda)}">
+ <button class="btn p w" style="margin-top:12px" data-act="mtSend">${ic('cal',16)}Send invite</button>`);const a=$('#mta');if(a)a.oninput=()=>{d.agenda=a.value}}
+V.meets=()=>{const L=S.meets||[];return{t:'Meetings',a:`<button class="ib" data-act="mtCall" aria-label="Try a call">${ic('play',20)}</button>`,h:`<div class="pad">
+ <div class="card" style="background:var(--s2);border:0;box-shadow:none"><div class="t1">Meet online, stay in ${esc(bn())}</div><p class="t2" style="margin:6px 0 0">Schedule from anyone’s card. In Zoom, Meet, Teams or Webex calls, people’s ${esc(bn())} cards show next to their names once you connect the app.</p></div>
+ <div class="h3">Upcoming</div><div class="grp">${L.length?L.map(m=>`<div class="mi">${av({id:m.key,n:m.name},40)}<span class="grow"><span style="font-weight:500">${esc(m.name)}</span><br><span class="t2">${esc(m.when)} · ${m.dur} min · ${esc(m.appN)}</span>${m.agenda?`<br><span class="t2" style="font-size:12px">${esc(m.agenda)}</span>`:''}</span><span class="tag ${m.st==='ok'?'ok':''}">${m.st==='ok'?'Accepted':'Invited'}</span></div>`).join(''):'<div class="empty">No meetings yet. Open someone’s card and tap the calendar button.</div>'}</div>
+ <button class="btn w" style="margin-top:12px" data-act="mtApps">${ic('plug',16)}Meeting apps</button>
+ <button class="btn p w" style="margin-top:8px" data-act="mtCall">${ic('play',16)}See ${esc(bn())} inside a call</button></div>`}};
+const CALLP=[{id:'cp0',n:'Ananya Rao',r:'Head of Growth',c:'Brewhaus',con:'an'},{id:'ww2',n:'Mei Lin',r:'Product lead',c:'Grab',mut:2},{id:'ww10',n:'Leila Haddad',r:'Growth lead',c:'Careem',mut:4},{id:'cp3',n:'Guest',r:'',c:'',none:1}];
+V.call=()=>{const swapped=S.callSwap;return{t:'In a call',h:`<div class="pad">
+ <div class="card" style="background:#1B1C20;color:#fff;border:0;padding:12px"><div class="row" style="font-size:13px;opacity:.8"><span class="grow">Product meetup · online · 4 people</span><span>12:04</span></div>
+ <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px">${[{n:W('name').v,me:1},...CALLP].slice(0,4).map(p=>`<div style="aspect-ratio:4/3;border-radius:12px;background:#2A2C33;display:grid;place-items:center;position:relative">${av({id:p.id||'me',n:p.n},44)}<span style="position:absolute;left:8px;bottom:6px;font-size:11.5px;opacity:.9">${esc(p.me?'You':p.n)}</span></div>`).join('')}</div>
+ <div class="row" style="justify-content:center;gap:10px;margin-top:10px">${['mic','video','x'].map(i=>`<span style="width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:${i==='x'?'#C9372C':'#2A2C33'}">${ic(i==='mic'?'wave':i==='video'?'play':'x',16)}</span>`).join('')}</div>
+ <div class="t2" style="color:#bbb;font-size:11.5px;text-align:center;margin-top:8px">Your meeting app (sample)</div></div>
+ <div class="row" style="margin-top:14px"><div class="t1 grow">${esc(bn())} in this call</div><span class="tag a">Side panel</span></div>
+ <p class="t2" style="margin:4px 2px 8px">Shows only people who use ${esc(bn())} and allow it. Their public card, nothing more.</p>
+ <div class="grp">${CALLP.map(p=>p.none?`<div class="li">${av({id:p.id,n:'G'},40)}<div class="grow"><div class="t1">${esc(p.n)}</div><div class="t2">Not on ${esc(bn())}</div></div><button class="btn sm" data-act="callInv">Invite</button></div>`:p.con?`<button class="li" data-go="person" data-p="${p.con}">${av(P(p.con)||p)}<div class="grow"><div class="t1">${esc(p.n)}</div><div class="t2">${esc(p.r)} · ${esc(p.c)}</div></div><span class="tag ok">${ic('check',12)} Connected</span></button>`:`<div class="li">${av({id:p.id,n:p.n},40)}<div class="grow"><div class="t1">${esc(p.n)}</div><div class="t2">${esc(p.r)} · ${esc(p.c)} · ${p.mut} mutual</div></div>${wvState(p.id)||swapped?'<span class="tag">Waved</span>':`<button class="btn sm" data-act="callWave" data-p="${p.id}">Connect</button>`}</div>`).join('')}</div>
+ <button class="btn p w" style="margin-top:12px" data-act="callSwap" ${swapped?'disabled':''}>${swapped?'Cards offered to everyone here':'Swap cards with everyone in this call'}</button>
+ <button class="btn w" style="margin-top:8px" data-act="callCircle">${ic('orbit',16)}Save this call as a circle</button>
+ <p class="t2" style="margin-top:10px">Simulated. The real version needs each meeting app’s side-panel integration and a partnership with them; Zoom, Teams, Meet and Webex all offer app panels.</p></div>`}};
+Object.assign(ACT,{
+ ss:(el,k)=>{SS=k;render(true)},
+ srWave:(el,id)=>{const a=ATT.find(x=>x.id===id)||WORLD.find(x=>x.id===id);const isAt=id.startsWith('at');waveSheet({key:a.id,name:a.n,r:a.r+(a.c?' · '+a.c:''),ev:isAt?(S.circles.find(c=>c.host)||{}).n:'',src:isAt?'event':'search'})},
+ discSheet:()=>{const v=S.disc||'events';sheet(`<h3>Who can find you in search</h3><p class="t2">They see only your public card: name, title, company and city. Everything else stays private until you share it.</p><div class="grp" style="margin-top:12px">${[['everyone','Everyone on '+bn(),'Anyone can search for you and wave'],['events','People at my events','Only people who attended the same events'],['none','No one','You can still share by tap, QR or link']].map(([k,l,d])=>`<button class="mi" data-act="discSet" data-p="${k}"><span class="grow"><span style="font-weight:500">${l}</span><br><span class="t2">${d}</span></span>${v===k?ic('check',18):''}</button>`).join('')}</div>`)},
+ discSet:(el,k)=>{S.disc=k;save();closeSheet();toast('Search visibility updated');render(true)},
+ meetNew:(el,id)=>{const p=P(id)||WORLD.find(x=>x.id===id);meetSheet({key:p.id,name:p.n})},
+ mtApp:(el,k)=>{MW2.app=k;meetSheet(MW2)},mtDur:(el,m)=>{MW2.dur=+m;meetSheet(MW2)},mtDay:(el,i)=>{MW2.day=+i;meetSheet(MW2)},mtSlot:(el,s)=>{MW2.slot=s;meetSheet(MW2)},
+ mtSend:()=>{const d=MW2;if(!d.slot){toast('Pick a time to offer');return}const appN=d.app==='nw'?bn()+' Meet':(MAPPS.find(x=>x[0]===d.app)||[0,''])[1];const dayL=d.day===0?'Today':d.day===1?'Tomorrow':new Date(Date.now()+d.day*864e5).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+  (S.meets||(S.meets=[])).unshift({id:uid(),key:d.key,name:d.name,when:dayL+', '+d.slot,dur:d.dur,app:d.app,appN,agenda:d.agenda,st:'inv'});MW2=null;save();closeSheet();toast(`Invite sent to ${first(d.name)} · ${appN}`);render(true)},
+ mtCall:()=>go('call'),
+ mtApps:()=>{CT='meet';go('connectors')},
+ callWave:(el,id)=>{const p=CALLP.find(x=>x.id===id);waveSheet({key:p.id,name:p.n,r:p.r+' · '+p.c,ev:'Product meetup (online)',src:'call'})},
+ callSwap:()=>{S.callSwap=1;save();toast('Your card was offered to 2 people in this call. They accept or ignore.');render(true)},
+ callInv:()=>toast('Invite link copied. Paste it in the meeting chat.'),
+ callCircle:()=>{if(!S.circles.some(c=>c.id==='onl')){S.circles.push({id:'onl',n:'Product meetup (online)',k:'Online',c:'#5B5FC7',d:'Saved from a call'});const a=P('an');if(a&&!a.ci.includes('onl'))a.ci.push('onl');save()}toast('Saved as a circle. People who connect from this call land here.');go('circle','onl')},
+ mappOn:(el,k)=>{(S.mapps||(S.mapps={}))[k]=el.checked?1:0;save();toast(el.checked?(MAPPS.find(x=>x[0]===k)||[0,''])[1]+' connected':'Disconnected')}
+});
 
 /* ---------- partner plans, partner dashboard, event studio ---------- */
 const PPLANS=[
