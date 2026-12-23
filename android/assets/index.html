@@ -989,7 +989,7 @@ function obDone(){S.onb=true;S.seenPulse=1;$('#onb').classList.remove('on');OB=0
 /* ================= ACTIONS ================= */
 const ACT={
  back,close:closeSheet,
- q0:()=>showQ(null),pickQ:(el,id)=>{closeSheet();showQ(id)},tryIt:(el,sp)=>tryGo(sp),
+ q0:()=>showQ(null),pickQ:(el,id)=>{closeSheet();showQ(id)},pmTy:(el,k)=>{PM.ty=PM.ty===k?'':k;render(true)},pmPick:(el,k)=>{PM.pick=k;render(true)},tryIt:(el,sp)=>tryGo(sp),
  ctg:(el,v)=>{const [id,k]=v.split(':');CTG[id]=k;render(true)},
  subNew:(el,pid)=>evOpenSub(pid),
  subMake:(el,pid)=>{const n=($('#scn').value||'').trim();if(!n){toast('Give the circle a name');$('#scn').focus();return}const ids=[...document.querySelectorAll('.scp:checked')].map(x=>x.value);const host=C(pid);const cols=['#8A6CF0','#2FA37A','#E0A100','#3E8EF7','#D0457A'];const c={id:'s'+uid(),n,k:'Private',c:cols[S.circles.filter(x=>x.parent).length%cols.length],d:'Inside '+host.n,parent:pid};S.circles.push(c);ids.forEach(id=>{const p=P(id);if(p&&!p.ci.includes(c.id))p.ci.push(c.id)});save();closeSheet();toast(`“${n}” created with ${ids.length} ${ids.length===1?'person':'people'}`);go('circle',c.id)},
@@ -1289,8 +1289,9 @@ function drawTour(el,st){const ph=$('#ph').getBoundingClientRect(),r=el.getBound
 function endTour(){TRT.forEach(clearTimeout);TR=null;const o=$('#tour');o.className='';o.innerHTML='';S.toured=1;save();tab('pulse');if(S.seenVer!==APPV)setTimeout(whatsNew,500)}
 
 /* ================= WHAT'S NEW ================= */
-const APPV='0.19';
+const APPV='0.20';
 const CHANGES=[
+ {v:'0.20',d:'23 Dec 2026',t:'Ten ways for organisers to pay',n:['Plans › For event organisers now has “Choose how you pay”: freemium, per event, per attendee, annual, ticket revenue share, sponsor-funded, pay per result, hardware bundle, enterprise and pilot','Pick your kind of organiser (school, conference, community, accelerator, student club, company) to see the models that fit you best','Move the sliders for attendees, events a year and ticket price, and every model shows a sample price for your events','Each way to pay lists exactly what you get with it'],g:['plans:org','plans:org','plans:org','plans:org'],b:'Organisers saw three fixed plans with no way to match how they actually buy.'},
  {v:'0.19',d:'21 Dec 2026',t:'Try new features straight from What’s new',n:['Every change in What’s new now has a “Try it” button that takes you to the exact screen, for this version and earlier ones'],g:['tab:me'],b:'You could read about a new feature but had to hunt for where it lived.'},
  {v:'0.18',d:'21 Dec 2026',t:'For event organisers: partner plans, dashboard and Event Studio',n:['Plans now has “For event organisers”: Community (free), Partner (per event) and Partner Plus (yearly), with a free pilot offer','Partner dashboard: live check-ins, connections made, a shareable networking report, verified member badges, community circle and sponsor leads','Event Studio plans an event in five steps: find where your audience is, pick a venue, order swag (including NFC lanyards that tap to connect), choose the toolkit, get one quote','On work profiles, both live in Me under Work'],b:'NetwArc helped during an event but not with planning it or proving it worked.'},
  {v:'0.17',d:'20 Dec 2026',t:'Use it like an app, without installing',n:['Open the web version in your phone’s browser and add it to your home screen: it opens full screen, with no browser bars, like an installed app','Your data stays inside that browser only; nothing is uploaded'],b:'Trying the app meant installing an APK.'},
@@ -1723,13 +1724,51 @@ Object.assign(ACT,{
 });
 let WPT=null;
 
+/* ---------- partner payment models ---------- */
+let PM={n:400,e:4,t:999,ty:'',pick:''};
+const PTYPES=[['school','School or cohort program',['pilot','annual','hw']],['conf','Conference or product forum',['attendee','sponsor','share']],['hub','Community or meetup',['free','event']],['vc','Accelerator or VC',['pilot','annual']],['club','Student or club network',['free','sponsor']],['corp','Large company',['ent']]];
+const band=n=>n<=300?15000:n<=1000?30000:50000;
+const PMODELS=[
+ ['free','Freemium','Free up to 300 attendees and 4 events a year, with NetwArc branding. Pay only when you go past it.','Small communities and meetups',1,()=>PM.n<=300&&PM.e<=4?['₹0','fits the free limits']:[fmt(band(PM.n)*PM.e),'a year · over the free limit, billed per event']],
+ ['event','Per event','A flat fee per event, by size: ₹15k up to 300 people, ₹30k up to 1,000, ₹50k above.','One-off conferences, hackathons, demo days',1,()=>[fmt(band(PM.n)),`per event · ${fmt(band(PM.n)*PM.e)} a year`]],
+ ['attendee','Per attendee','Pay only for people who check in: ₹75 each. We estimate 70% of registrations turn up.','Large events with uncertain turnout',1,()=>{const v=Math.round(PM.n*.7)*75;return [fmt(v),`per event · ${fmt(v*PM.e)} a year`]}],
+ ['annual','Annual subscription','One yearly fee: unlimited events, community circle, member badges, your branding.','Schools, cohort programs, forums, accelerators',1,()=>{const v=PM.e<=4?200000:PM.e<=12?350000:500000;return [fmt(v),'a year, all events']}],
+ ['share','Ticket revenue share','No fee. NetwArc sells your tickets and keeps 4%.','Paid events that need ticketing anyway',0,()=>{const v=Math.round(PM.n*PM.t*.04);return PM.t?[fmt(v),`per event · on ${fmt(PM.n*PM.t)} of ticket sales`]:['₹0','free event, nothing to share']}],
+ ['sponsor','Sponsor-funded','Free for you. Sponsors pay for booths, leads, challenges and perks; you get 20% of it.','Big events with sponsors',0,()=>{const v=Math.round(PM.n*.7*.25*150*.2);return ['₹0',`for you · you could earn ~${fmt(v)} per event`]}],
+ ['result','Pay per result','Pay per verified connection made at your event: ₹10 each. Sponsors pay ₹150 per qualified lead.','Organisers and sponsors who want proof first',0,()=>{const v=Math.round(PM.n*.7*3)*10;return [fmt(v),`per event · ~${Math.round(PM.n*.7*3).toLocaleString('en-IN')} connections expected`]}],
+ ['hw','Hardware bundle','NFC lanyards or badges at ₹149 each, with the software included for that event.','Events that already budget for badges and swag',0,()=>[fmt(PM.n*149),`per event · ${PM.n.toLocaleString('en-IN')} NFC lanyards, software included`]],
+ ['ent','Enterprise licence','Custom contract: your branding everywhere, SSO, data residency, API access.','Large companies, global event brands, government programs',0,()=>['Custom','from about ₹10 L a year']],
+ ['pilot','Pilot','Your first 2–3 events free, in exchange for a case study, logo use and co-marketing.','First partners',1,()=>['₹0','for the first 2–3 events']]];
+const PGET={free:['Entry QR and a hosted event circle','Opt-in attendee directory and waves','Basic report: check-ins and connections made','Up to 300 attendees, 4 events a year'],
+ event:['Everything in Freemium, no attendee limit for that event','Branded event app: agenda, room check-ins, rewards, lucky draw','Sponsor booths and lead capture','Full networking report you can share'],
+ attendee:['Everything in Per event','You pay only for people who actually check in','Live check-in count and connections on the dashboard'],
+ annual:['Unlimited events all year, everything in Per event','Community circle: your alumni network across events','Verified member badges on members’ cards','Your branding everywhere','Event Studio and integrations (Luma, Eventbrite, CRM, Slack)','A success manager'],
+ share:['Ticketing with member discounts, payouts to you','Everything in Per event for that event','No upfront fee'],
+ sponsor:['Everything in Per event, free for you','Sponsor booths, sponsored challenges and perks','A 20% share of sponsor spend','Sponsor lead reports'],
+ result:['Everything in Freemium','Verified connection count, charged per connection','Lead delivery to sponsors, charged per qualified lead'],
+ hw:['NFC lanyards or badges that tap to connect and work as entry passes','Your logo printed, delivered to the venue','The event app included for that event'],
+ ent:['Your branding and domain everywhere','Single sign-on and admin controls','Data residency and a custom agreement','API access and custom integrations'],
+ pilot:['Everything in Annual for 2–3 events','Setup help from the NetwArc team','A joint case study with your numbers']};
+function pmSet(k,v){PM[k]=+v;const o=document.getElementById('pmv_'+k);if(o)o.textContent=k==='t'?fmt(+v):(+v).toLocaleString('en-IN')}
+function payModels(){const rec=(PTYPES.find(x=>x[0]===PM.ty)||[0,0,[]])[2];
+ const L=[...PMODELS].sort((a,b)=>(rec.includes(b[0])?1:0)-(rec.includes(a[0])?1:0));
+ return `<div class="h3">Choose how you pay</div><p class="t2" style="margin:-4px 2px 10px">Ten ways to work with NetwArc. Tell us about your events and we’ll suggest the best fit, with a sample price.</p>
+ <div class="card"><div class="t1" style="font-size:14px">What kind of organiser are you?</div><div class="chips wrap" style="margin-top:8px">${PTYPES.map(([k,l])=>`<button class="chip${PM.ty===k?' on':''}" data-act="pmTy" data-p="${k}">${l}</button>`).join('')}</div>
+  <label class="f" for="pmn">Attendees per event · <b id="pmv_n">${PM.n.toLocaleString('en-IN')}</b></label><input id="pmn" type="range" min="50" max="5000" step="50" value="${PM.n}" style="width:100%;accent-color:#111214" oninput="pmSet('n',this.value)" onchange="render(true)">
+  <label class="f" for="pme">Events a year · <b id="pmv_e">${PM.e}</b></label><input id="pme" type="range" min="1" max="24" step="1" value="${PM.e}" style="width:100%;accent-color:#111214" oninput="pmSet('e',this.value)" onchange="render(true)">
+  <label class="f" for="pmt">Ticket price · <b id="pmv_t">${fmt(PM.t)}</b></label><input id="pmt" type="range" min="0" max="5000" step="100" value="${PM.t}" style="width:100%;accent-color:#111214" oninput="pmSet('t',this.value)" onchange="render(true)"></div>
+ ${L.map(([k,n,how,best,now,q])=>{const [pr,sub]=q();const r=rec.includes(k);return `<button class="card" style="width:100%;text-align:left;display:block;margin-top:10px;${PM.pick===k?'box-shadow:inset 0 0 0 2px var(--ink)':''}" data-act="pmPick" data-p="${k}"><div class="row" style="align-items:flex-start;gap:10px"><div class="grow"><div class="t1">${n}</div><div class="row" style="gap:6px;margin-top:4px;flex-wrap:wrap">${r?'<span class="tag a">Recommended for you</span>':''}${now?'':'<span class="tag">Coming later</span>'}</div></div><div style="text-align:right"><div style="font-size:19px;font-weight:700;letter-spacing:-.03em">${pr}</div><div class="t2" style="font-size:11.5px;max-width:150px;line-height:1.3">${sub}</div></div></div><div style="font-size:14px;margin-top:8px;line-height:1.45">${how}</div><div class="t2" style="margin-top:4px">Best for: ${best}</div><div class="t2" style="margin-top:10px;font-size:12px;font-weight:600;color:var(--ink)">What you get</div>${(PGET[k]||[]).map(x=>`<div class="row" style="gap:8px;padding:3px 0;font-size:13.5px;align-items:flex-start"><span style="flex:none;margin-top:1px">${ic('check',15)}</span>${x}</div>`).join('')}</button>`}).join('')}
+ ${PM.pick?`<button class="btn p w" style="margin-top:12px" data-act="ppPick" data-p="${PM.pick==='pilot'||PM.pick==='free'?'partner':'plus'}">Talk to us about ${esc((PMODELS.find(x=>x[0]===PM.pick)||[])[1]||'')}</button>`:''}
+ <p class="t2" style="margin-top:10px">Sample prices to test in pilots. Whatever you pick, attendees never pay to connect, and consent features are never behind a paywall.</p>
+ <div class="h3">What each level includes</div>`}
+
 /* ---------- partner plans, partner dashboard, event studio ---------- */
 const PPLANS=[
  {id:'community',n:'Community',p:'₹0',u:'per event',f:'Small meetups and first trials',x:['Entry QR and hosted event circle','Attendee directory (opt-in) and waves','Basic report: check-ins and connections made']},
  {id:'partner',n:'Partner',p:'₹50–100',u:'per attendee · or ₹15k–50k per event',f:'Conferences, demo days, one-off events',x:['Everything in Community','Your branded event app: agenda, room check-ins, rewards, lucky draw','Sponsor booths, sponsored challenges, lead capture','Full networking report you can share with sponsors'],add:'Add-ons: co-branded NFC lanyards, Event Studio'},
  {id:'plus',n:'Partner Plus',p:'₹2–5 L',u:'per year',f:'Schools, communities and accelerators with regular events',x:['Everything in Partner, for every event','Community circle: your alumni network across all events','Verified member badges on members’ cards','Co-branded NFC cards or lanyards for members','Event Studio: audience insights, venues, swag','Luma, Eventbrite, CRM and Slack/Discord integrations','A success manager']}];
 let PFOR='you';
-function partnerPlans(){return `<p class="t2" style="margin:12px 2px 0">For communities, schools and organisers who run events. Prove your events work: connections made, who stayed in touch, who came back.</p>
+function partnerPlans(){return `<p class="t2" style="margin:12px 2px 0">For communities, schools and organisers who run events. Prove your events work: connections made, who stayed in touch, who came back.</p>${payModels()}
  ${PPLANS.map(p=>`<div class="card" style="margin-top:12px;${p.id==='partner'?'border:2px solid var(--pri)':''}"><div class="row" style="align-items:flex-start"><div class="grow"><div style="font-size:22px;font-weight:700;letter-spacing:-.03em">${p.n} ${p.id==='partner'?'<span class="tag a" style="vertical-align:4px">Pilot offer</span>':''}</div><div class="t2">${p.f}</div></div><div style="text-align:right"><div style="font-size:20px;font-weight:700;letter-spacing:-.03em">${p.p}</div><div class="t2" style="max-width:130px">${p.u}</div></div></div>
   <div style="margin-top:12px">${p.x.map(x=>`<div class="row" style="gap:8px;padding:3px 0;font-size:14px;align-items:flex-start"><span style="flex:none;margin-top:1px">${ic('check',16)}</span>${x}</div>`).join('')}</div>
   ${p.add?`<div class="t2" style="margin-top:8px">${p.add}</div>`:''}
