@@ -213,27 +213,32 @@ label.f{display:block;font-size:13px;font-weight:500;color:var(--mu);margin:14px
 .pdots{display:flex;gap:6px;justify-content:center;margin-bottom:16px}.pdots i{width:7px;height:7px;border-radius:9px;background:var(--s3);transition:.3s}.pdots i.on{width:22px;background:var(--pri)}
 .lnk{all:unset;text-decoration:underline;cursor:pointer;color:var(--ink)}
 .orad{position:absolute;left:0;top:0;width:0;height:0;z-index:6;pointer-events:none}.orad .rb{position:absolute;left:-19px;top:-19px;width:38px;height:38px;border-radius:50%;background:var(--s1);color:var(--ink);border:1px solid var(--ln);box-shadow:0 4px 14px rgba(0,0,0,.14);display:flex;align-items:center;justify-content:center;pointer-events:auto;text-decoration:none;cursor:pointer;transform:translate(var(--x),var(--y))}.orad.dn .rb{transform:translate(var(--x),calc(var(--y) * -1))}.orad.pop .rb{animation:rbp .32s cubic-bezier(.2,1.4,.4,1) both;animation-delay:var(--d)}@keyframes rbp{from{transform:translate(0,0) scale(.3);opacity:0}}.orad .rb:active{background:var(--acc);color:var(--ona)}
-#orb{position:absolute;z-index:35;width:60px;height:60px;border-radius:50%;border:0;padding:0;touch-action:none;cursor:grab;background:radial-gradient(circle at 50% 50%,#0e2236 0 38%,#061019 72%);box-shadow:0 0 0 1px rgba(120,225,255,.4),0 0 22px rgba(70,205,255,.55),0 10px 26px rgba(0,0,0,.35);display:grid;place-items:center;transition:left .28s cubic-bezier(.2,.9,.25,1),box-shadow .2s;-webkit-tap-highlight-color:transparent}
-#orb.drag{transition:none;cursor:grabbing;box-shadow:0 0 0 1px rgba(120,225,255,.6),0 0 34px rgba(70,205,255,.8),0 16px 34px rgba(0,0,0,.4)}
-#orb .r1,#orb .r2,#orb .r3{position:absolute;border-radius:50%;pointer-events:none}
-#orb .r1{inset:3px;background:conic-gradient(from 0deg,transparent 0 12%,#5fe3ff 18%,transparent 26% 45%,#5fe3ff 52%,transparent 60% 78%,#b8f6ff 84%,transparent 90%);-webkit-mask:radial-gradient(circle,transparent 63%,#000 65% 73%,transparent 75%);mask:radial-gradient(circle,transparent 63%,#000 65% 73%,transparent 75%);animation:orbspin 5s linear infinite}
-#orb .r2{inset:10px;background:repeating-conic-gradient(rgba(140,235,255,.85) 0 3deg,transparent 3deg 15deg);-webkit-mask:radial-gradient(circle,transparent 66%,#000 68% 80%,transparent 82%);mask:radial-gradient(circle,transparent 66%,#000 68% 80%,transparent 82%);animation:orbspin 9s linear infinite reverse;opacity:.75}
-#orb .r3{inset:20px;background:radial-gradient(circle,#fff 0 18%,#9cf2ff 32%,#2bc4f5 58%,rgba(20,140,220,0) 72%);animation:orbpulse 2.6s ease-in-out infinite}
-@keyframes orbspin{to{transform:rotate(360deg)}}
-@keyframes orbpulse{0%,100%{transform:scale(.86);opacity:.85}50%{transform:scale(1.06);opacity:1}}
-@media (prefers-reduced-motion:reduce){#orb .r1,#orb .r2,#orb .r3,.orbbig .r1,.orbbig .r2,.orbbig .r3{animation:none}}
-.orbbig{position:relative;width:96px;height:96px;border-radius:50%;margin:6px auto 4px;background:radial-gradient(circle,#0e2236 0 38%,#061019 72%);box-shadow:0 0 0 1px rgba(120,225,255,.4),0 0 30px rgba(70,205,255,.5);border:0;display:block;cursor:pointer}
-.orbbig .r1{position:absolute;inset:4px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 12%,#5fe3ff 18%,transparent 26% 45%,#5fe3ff 52%,transparent 60% 78%,#b8f6ff 84%,transparent 90%);-webkit-mask:radial-gradient(circle,transparent 63%,#000 65% 73%,transparent 75%);mask:radial-gradient(circle,transparent 63%,#000 65% 73%,transparent 75%);animation:orbspin 5s linear infinite}
-.orbbig .r2{position:absolute;inset:16px;border-radius:50%;background:repeating-conic-gradient(rgba(140,235,255,.85) 0 3deg,transparent 3deg 15deg);-webkit-mask:radial-gradient(circle,transparent 66%,#000 68% 80%,transparent 82%);mask:radial-gradient(circle,transparent 66%,#000 68% 80%,transparent 82%);animation:orbspin 9s linear infinite reverse}
-.orbbig .r3{position:absolute;inset:32px;border-radius:50%;background:radial-gradient(circle,#fff 0 18%,#9cf2ff 32%,#2bc4f5 58%,rgba(20,140,220,0) 72%);animation:orbpulse 2.6s ease-in-out infinite}
-.orbbig.live .r3{animation:orbpulse .7s ease-in-out infinite}
-.orbbig.live{box-shadow:0 0 0 2px rgba(120,225,255,.7),0 0 46px rgba(70,205,255,.85)}
+#orb{position:absolute;z-index:35;width:46px;height:46px;border:0;padding:0;touch-action:none;cursor:grab;color:#fff;display:grid;place-items:center;background:var(--o2);background:linear-gradient(140deg,var(--o1),var(--o2));border-radius:50%;box-shadow:0 6px 16px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.25);transition:left .28s cubic-bezier(.2,.9,.25,1),transform .15s;-webkit-tap-highlight-color:transparent}
+#orb.drag{transition:none;cursor:grabbing;transform:scale(1.1)}
+#orb svg,.omini svg{position:relative;z-index:1}
+.oshape[data-shape=hex]{border-radius:0!important;clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%);box-shadow:none!important;filter:drop-shadow(0 5px 8px rgba(0,0,0,.25))}
+.oshape[data-shape=blob]{border-radius:42% 58% 63% 37%/41% 44% 56% 59%!important;animation:oblob 8s ease-in-out infinite}
+@keyframes oblob{50%{border-radius:58% 42% 38% 62%/55% 38% 62% 45%}}
+.oshape[data-shape=squircle]{border-radius:32%!important}
+.oshape[data-shape=drop]{border-radius:50% 50% 50% 12%!important}
+.oshape[data-shape=pebble]{border-radius:46% 54% 50% 50%/58% 50% 50% 42%!important}
+.oshape[data-shape=work]{border-radius:28%!important}
+.oshape[data-shape=planet]{border-radius:50%!important}
+.oshape[data-shape=planet]::after{content:'';position:absolute;left:-7px;right:-7px;top:38%;height:24%;border:2px solid var(--o1);border-radius:50%;transform:rotate(-18deg);opacity:.8;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.oshape{animation:none!important}}
+.omini{position:relative;flex:none;display:grid;place-items:center;color:#fff;background:var(--o2);background:linear-gradient(140deg,var(--o1),var(--o2));border-radius:50%}
 .askhd{display:flex;align-items:center;gap:10px}
-.askhd .mini{width:30px;height:30px;border-radius:50%;flex:none;background:radial-gradient(circle,#fff 0 12%,#9cf2ff 26%,#2bc4f5 46%,#0e2236 62%,#061019 80%);box-shadow:0 0 12px rgba(70,205,255,.6)}
+.askin{display:flex;align-items:center;gap:4px;margin-top:14px;height:50px;padding:0 5px 0 16px;border-radius:99px;background:var(--s2);border:1px solid var(--ln)}
+.askin input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:15px;color:var(--ink);outline:none}
+.askin .askb{width:40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;background:none;color:var(--ink);flex:none}
+.askin .askb.go{background:var(--pri);color:var(--onp)}
+.askin.live{box-shadow:0 0 0 2px var(--bad)}
+.askin.live .askb{background:var(--bad);color:#fff;animation:olive 1s ease-in-out infinite}
+@keyframes olive{50%{transform:scale(1.1)}}
+.olook{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px;border-radius:16px;border:1px solid var(--ln);background:var(--s1);font-size:12.5px;font-weight:500}
+.olook.on{box-shadow:inset 0 0 0 2px var(--ink)}
 .agtile{display:flex;flex-direction:column;gap:6px;text-align:left;padding:14px;border-radius:18px;border:1px solid var(--ln);background:var(--s1);box-shadow:var(--sh);min-width:0}
 .aggrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.jv{background:radial-gradient(120% 140% at 100% 0%,#123a55 0%,#081521 55%,#05090f 100%);color:#e8fbff;border:0;box-shadow:0 0 0 1px rgba(120,225,255,.25)}
-.jv .t2{color:rgba(220,245,255,.72)}
 .stp{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--s2);color:var(--mu)}
 .stp.run{background:rgba(43,196,245,.16);color:#0b86b3}.stp.ok{background:rgba(30,127,85,.14);color:var(--good)}.stp.wait{background:rgba(224,161,0,.16);color:#9a6b00}
 </style>
@@ -1323,8 +1328,9 @@ function drawTour(el,st){const ph=$('#ph').getBoundingClientRect(),r=el.getBound
 function endTour(){TRT.forEach(clearTimeout);TR=null;const o=$('#tour');o.className='';o.innerHTML='';S.toured=1;save();tab('pulse');if(S.seenVer!==APPV)setTimeout(whatsNew,500)}
 
 /* ================= WHAT'S NEW ================= */
-const APPV='0.23';
+const APPV='0.24';
 const CHANGES=[
+ {v:'0.24',d:'26 Dec 2026',t:'A smaller, personal assistant button',n:['The floating button is smaller, and its shape and colours match what you do: a hexagon for tech, a soft blob for creatives, a squircle for business, a drop for founders, a planet for students','On your work profile it switches to a work look. Tap the shape inside Ask to pick any look','Ask is one field now: type, or tap the mic inside it to speak'],g:['ask','ask','ask'],b:'The button was large and looked the same for everyone, and Ask split typing and speaking into separate modes.'},
  {v:'0.23',d:'26 Dec 2026',t:'Ask and Agents, in one floating orb',n:['A glowing orb floats over every screen. Drag it anywhere; it docks to the nearest edge','Ask: type or speak what you remember (“someone from Bajaj Finance I met 2 months ago”) and get the matching people, with why each matched','Agents: create one by describing it, or deploy a ready-made one. Every agent asks before it sends or publishes','For organisers and teams: Publish everywhere drops your event once and lists it on Luma, BookMyShow, Eventbrite, LinkedIn Events and more, then keeps tickets in sync','For you: follow-up email drafts, WhatsApp messages ready to send, and profile import from LinkedIn, Blinq or Popl','Agents are paid: ₹199 a month for individuals, ₹99 per seat for organisers and teams (placeholder prices, 14-day trial)'],g:['ask','ask:demo','go:agents','agf:org','agf:you','go:agents'],b:'Finding someone meant scrolling, and repetitive work like listing events or writing follow-ups was all manual.'},
  {v:'0.22',d:'23 Dec 2026',t:'Concerts and brand deals in Event Studio',n:['Event Studio now starts with what you’re planning: a conference, community or exhibition, or a concert, show or screening','Concerts get their own audiences (by music and film taste), bigger venues and merch','New Brands step: brands matched to your audience with a fit score; pick a package for each (title sponsor, stage branding, booth, app challenge, merch, perk)','The quote shows brand income you’d keep and your net cost or profit; NetwArc takes 15% only when a deal closes','Host an event is now in Me › Events too, for creators and everyone'],g:['studio:biz:0','studio:show:1','studio:show:3','studio:show:6','tab:me'],b:'Event Studio only planned costs, and only for business events.'},
  {v:'0.21',d:'23 Dec 2026',t:'Search everyone, meet online',n:['Search anyone from Circle: your circles, event circles, people at your events, or anyone on NetwArc who chose to be findable','People you’re not connected to show only their public card, with Wave to connect','Circle › List now separates My circles from Event circles','Choose who can find you in search: everyone, people at your events, or no one','Schedule a meeting from anyone’s card: NetwArc Meet, Zoom, Google Meet, Teams or Webex','Connect meeting apps so people’s cards show next to their names in calls, and swap cards with everyone in the call','Save an online call or event as a circle'],g:['go:search','go:search','list','tab:me','go:meets','ct:meet','go:call'],b:'You could only find people you had already met, and online meetings weren’t part of NetwArc.'},
@@ -2142,7 +2148,11 @@ function migrateProf(){if(S.profV===2)return;S.profV=2;if(!S.acct||!S.acct.works
  if(cur!=='me'){st.me=Object.assign(st.me||{},{personas:(st.me&&st.me.personas&&st.me.personas.length)?st.me.personas:S.personas});PKEYS.forEach(x=>st.me[x]=S[x]);const w=L.find(x=>x.id===cur);if(w){const D=profSeed(w);PKEYS.forEach(x=>S[x]=D[x])}}
  L.forEach(w=>{if(w.id!==cur&&st[w.id]&&!st[w.id].people)Object.assign(st[w.id],profSeed(w))})}
 /* ---------- Ask (AI search) + Agents, behind one floating orb ---------- */
-const ASK={mode:'type',q:'',last:null};
+const ASK={q:'',last:null};
+const OLOOK={tech:['hex','#6C7BFF','#3B3FD0','Builder','Tech & engineering'],creative:['blob','#FF8A6B','#D6408F','Maker','Creative & design'],business:['squircle','#2BAA74','#0E6A45','Dealmaker','Business & sales'],founder:['drop','#FFB52E','#E0621C','Founder','Founder'],student:['planet','#4CC3FF','#2563EB','Learner','Student'],other:['pebble','#55575F','#16171A','Classic','Something else'],work:['work','#3E5C8A','#1C2E4A','Work','Your work profile']};
+const olKey=()=>S.orbLook&&OLOOK[S.orbLook]?S.orbLook:ENT()?'work':(OLOOK[S.bg]?S.bg:'other');
+const olVars=k=>{const L=OLOOK[k];return `--o1:${L[1]};--o2:${L[2]}`};
+const omini=(sz,k)=>{k=k||olKey();return `<span class="omini oshape" data-shape="${OLOOK[k][0]}" style="${olVars(k)};width:${sz}px;height:${sz}px">${ic('spark',Math.round(sz*.5))}</span>`};
 const ASK_EX=['Someone I connected with 2 months ago works at Bajaj Finance','People I met at Convergence','Founders I met recently','The investor from the founder lounge','Who was hiring engineers?'];
 const ASK_STOP=new Set('someone somebody connected connect connection connections with who whom works work working worked at the event events met meet meeting recently months month ago could would share list contacts contact please me my person people that from show find give get he she they him her his their name names remember dont don\'t do did guy girl one two three four five six of and in a an for is was about around some what which whose company it this last week weeks year years day days can you all there been time recent just simply i we our us to on had has have also maybe think like any those these them was were are am be lately today yesterday by via named called'.split(' '));
 const NUMW={a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,couple:2,few:3};
@@ -2164,7 +2174,7 @@ function askSearch(q){const s=q.toLowerCase().replace(/[’']/g,"'");const T=ask
 const askWhy=(x,T)=>{const p=x.p,c=[];if(x.why.c)c.push('Works at '+p.c);if(x.why.n)c.push('Name match');if(x.why.m)c.push('Met at '+p.met.split('·')[0].trim());if(x.why.r)c.push(p.r);if(x.why.i)c.push(p.intent);if(x.why.o)c.push('From your note');c.push(`Met ${p.d===0?'today':p.d+' days ago'}`);return c.slice(0,3)};
 function askIntent(s){s=s.toLowerCase();if(/(publish|list|post).*(event|ticket)|bookmyshow|book my show|luma|eventbrite|townscript/.test(s))return 'pub';if(/whats ?app/.test(s))return 'wa';if(/\b(import|bring in|pull)\b.*(profile|linkedin|blinq|popl|dot|card)/.test(s))return 'imp';if(/\b(draft|write|send)\b.*\b(e-?mail|mail|note|follow)/.test(s)||/^e-?mail\b/.test(s))return 'mail';if(/(create|make|build|deploy).*agent/.test(s))return 'new';return null}
 function askResults(q){const it=askIntent(q);if(it){const nm={pub:'Publish your event on every ticketing site',wa:'Draft a WhatsApp message and open WhatsApp',imp:'Import your profile from another app',mail:'Draft a follow-up email',new:'Create a new agent'}[it];
-  return `<div class="card jv" style="margin-top:12px"><div class="row" style="gap:10px"><span class="ix" style="background:rgba(95,227,255,.16);color:#9cf2ff">${ic('bot',18)}</span><div class="grow"><div class="t1" style="color:#fff">This is a job for an agent</div><div class="t2">${esc(nm)}</div></div></div><button class="btn p w" style="margin-top:12px;background:#5fe3ff;color:#06101b" data-act="agFromAsk" data-p="${it}">Hand it to an agent</button></div>`}
+  return `<div class="card" style="margin-top:12px"><div class="row" style="gap:10px"><span class="ix">${ic('bot',18)}</span><div class="grow"><div class="t1">This is a job for an agent</div><div class="t2">${esc(nm)}</div></div></div><button class="btn p w" style="margin-top:12px" data-act="agFromAsk" data-p="${it}">Hand it to an agent</button></div>`}
  const {L,T,toks}=askSearch(q);ASK.last=L.map(x=>x.p.id);
  if(!L.length)return `<div class="card" style="margin-top:12px"><div class="t1">No one matched that</div><p class="t2" style="margin:6px 0 0">Try a company, an event or place, a role, or roughly when you met (“3 weeks ago”).</p></div>`;
  const bits=[];if(toks.length)bits.push('“'+toks.join(' ')+'”');if(T.on)bits.push('connected '+T.lb);
@@ -2172,28 +2182,29 @@ function askResults(q){const it=askIntent(q);if(it){const nm={pub:'Publish your 
  <div class="grp">${L.slice(0,12).map(x=>{const p=x.p;return `<div class="mi" style="align-items:flex-start"><button style="all:unset;display:flex;gap:12px;flex:1;min-width:0;cursor:pointer" data-act="askOpen" data-p="${p.id}">${av(p,40)}<span class="grow" style="min-width:0"><span style="font-weight:600">${esc(p.n)}</span><br><span class="t2">${esc(p.r)} · ${esc(p.c)}</span><span class="chips wrap" style="margin-top:6px;gap:4px">${askWhy(x,T).map(w=>`<span class="tag">${esc(w)}</span>`).join('')}</span></span></button>
   <div class="row" style="gap:6px;flex:none"><button class="ib" data-act="compose" data-p="${p.id}" aria-label="Message ${esc(first(p.n))}">${ic('send',18)}</button>${p.shared.includes('phone')?`<button class="ib" data-act="askCall" data-p="${p.id}" aria-label="Call ${esc(first(p.n))}">${ic('phone',18)}</button>`:''}</div></div>`}).join('')}</div>
  ${L.length>1?`<button class="btn w" style="margin-top:10px" data-act="agFromAsk" data-p="mail">${ic('bot',16)} Draft a follow-up to all ${L.length}</button>`:''}`}
-function askSheet(pre){if(pre!=null)ASK.q=pre;const sp=ASK.mode==='speak';
- sheet(`<div class="askhd"><span class="mini"></span><div class="grow"><h3 style="margin:0">Ask ${esc(bn())}</h3><div class="t2">Find anyone from what you remember</div></div><button class="btn sm" data-act="agOpen">${ic('bot',16)} Agents</button></div>
- <div class="seg" style="margin-top:14px">${[['type','Type'],['speak','Speak']].map(([k,l])=>`<button class="${ASK.mode===k?'on':''}" data-act="askMode" data-p="${k}">${ic(k==='type'?'edit':'mic',15)} ${l}</button>`).join('')}</div>
- ${sp?`<button class="orbbig" id="askMic" data-act="askListen" aria-label="Tap and speak"><span class="r1"></span><span class="r2"></span><span class="r3"></span></button><div class="t2" id="askLs" style="text-align:center">Tap and speak</div>`:''}
- <div class="row" style="gap:8px;margin-top:12px"><input class="in grow" id="askQ" placeholder="e.g. someone from Bajaj Finance I met 2 months ago" value="${esc(ASK.q)}" autocomplete="off"><button class="btn p" data-act="askGo" aria-label="Search">${ic('search',18)}</button></div>
+function askSheet(pre){if(pre!=null)ASK.q=pre;
+ sheet(`<div class="askhd"><button style="all:unset;cursor:pointer" data-act="olPick" aria-label="Change the assistant's look">${omini(34)}</button><h3 class="grow" style="margin:0">Ask</h3><button class="btn sm" data-act="agOpen">${ic('bot',16)} Agents</button></div>
+ <div class="askin" id="askIn"><input id="askQ" placeholder="Who are you trying to find?" value="${esc(ASK.q)}" autocomplete="off" aria-label="Ask"><button class="askb${ASK.q?' go':''}" id="askB" data-act="${ASK.q?'askGo':'askListen'}" aria-label="${ASK.q?'Search':'Speak'}">${ic(ASK.q?'search':'mic',19)}</button></div>
  <div class="chips" style="margin-top:10px">${ASK_EX.map(e=>`<button class="chip" data-act="askEx" data-p="${esc(e)}">${esc(e)}</button>`).join('')}</div>
  <div id="askR">${ASK.q?askResults(ASK.q):''}</div>
- <p class="t2" style="margin-top:14px;font-size:12px">Ask searches only your own connections and notes, on your current profile. Nothing leaves your account.</p>`);
- const i=$('#askQ');if(i){i.onkeydown=e=>{if(e.key==='Enter')ACT.askGo()};if(!sp)setTimeout(()=>i.focus(),250)}}
+ <p class="t2" style="margin-top:14px;font-size:12px">Searches only your own connections and notes on this profile.</p>`);
+ const i=$('#askQ');if(i){i.onkeydown=e=>{if(e.key==='Enter')ACT.askGo()};i.oninput=()=>askBtn(!!i.value.trim());setTimeout(()=>i.focus(),250)}}
+function askBtn(has){const b=$('#askB');if(!b)return;b.classList.toggle('go',has);b.dataset.act=has?'askGo':'askListen';b.setAttribute('aria-label',has?'Search':'Speak');b.innerHTML=ic(has?'search':'mic',19)}
 let ASR=null;
-function askListen(){const b=$('#askMic'),ls=$('#askLs');if(!b)return;const SR=window.SpeechRecognition||window.webkitSpeechRecognition;b.classList.add('live');ls.textContent='Listening…';
- const fake=()=>{const t=ASK_EX[0];let k=0;const iv=setInterval(()=>{k+=3;$('#askQ')&&($('#askQ').value=t.slice(0,k));if(k>=t.length){clearInterval(iv);b.classList.remove('live');ls.textContent='Tap and speak · Simulated';ACT.askGo()}},40)};
- if(!SR){setTimeout(fake,700);return}
- try{ASR=new SR();ASR.lang='en-IN';ASR.interimResults=true;let fin='';ASR.onresult=e=>{fin=[...e.results].map(r=>r[0].transcript).join(' ');$('#askQ').value=fin};ASR.onerror=()=>{ASR=null;fake()};ASR.onend=()=>{b.classList.remove('live');ls.textContent='Tap and speak';if(fin)ACT.askGo()};ASR.start()}catch(e){fake()}}
+function askListen(){const box=$('#askIn'),q=$('#askQ');if(!box)return;const SR=window.SpeechRecognition||window.webkitSpeechRecognition;box.classList.add('live');q.value='';q.placeholder='Listening…';
+ const stop=()=>{box.classList.remove('live');q.placeholder='Who are you trying to find?'};
+ const fake=()=>{const t=ASK_EX[0];let k=0;const iv=setInterval(()=>{k+=3;q.value=t.slice(0,k);if(k>=t.length){clearInterval(iv);stop();askBtn(true);ACT.askGo();toast('Voice simulated in the prototype')}},40)};
+ if(!SR){setTimeout(fake,600);return}
+ try{ASR=new SR();ASR.lang='en-IN';ASR.interimResults=true;let fin='';ASR.onresult=e=>{fin=[...e.results].map(r=>r[0].transcript).join(' ');q.value=fin};ASR.onerror=()=>{ASR=null;fake()};ASR.onend=()=>{if(!fin)return;stop();askBtn(true);ACT.askGo()};ASR.start()}catch(e){fake()}}
 /* floating, draggable orb */
-function orbPlace(){const ph=$('#ph');let o=$('#orb');if(!o){o=document.createElement('button');o.id='orb';o.setAttribute('aria-label','Ask NetwArc or run an agent. Drag to move.');o.innerHTML='<span class="r1"></span><span class="r2"></span><span class="r3"></span>';ph.appendChild(o);orbDrag(o)}
+function orbPlace(){const ph=$('#ph');let o=$('#orb');if(!o){o=document.createElement('button');o.id='orb';o.setAttribute('aria-label','Ask NetwArc or run an agent. Drag to move.');ph.appendChild(o);orbDrag(o)}
+ const k=olKey();if(o.dataset.k!==k){o.dataset.k=k;o.className='oshape';o.dataset.shape=OLOOK[k][0];o.setAttribute('style',olVars(k));o.innerHTML=ic('spark',22)}
  const hide=['call','evapp'].includes(NAV.v)||!S.onb;o.style.display=hide?'none':'grid';if(hide)return;
- const W=ph.clientWidth,H=ph.clientHeight,st=S.orb||(S.orb={side:'r',y:H-190});const y=Math.max(70,Math.min(H-150,st.y));o.style.top=y+'px';o.style.left=(st.side==='l'?12:W-72)+'px'}
+ const W=ph.clientWidth,H=ph.clientHeight,st=S.orb||(S.orb={side:'r',y:H-190});const y=Math.max(70,Math.min(H-150,st.y));o.style.top=y+'px';o.style.left=(st.side==='l'?14:W-60)+'px'}
 function orbDrag(o){let sx,sy,ox,oy,mv=false,id=null;
  o.addEventListener('pointerdown',e=>{id=e.pointerId;sx=e.clientX;sy=e.clientY;ox=o.offsetLeft;oy=o.offsetTop;mv=false;o.classList.add('drag');e.preventDefault()});
- window.addEventListener('pointermove',e=>{if(id!==e.pointerId)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!mv&&Math.hypot(dx,dy)<6)return;mv=true;const ph=$('#ph');o.style.left=Math.max(4,Math.min(ph.clientWidth-64,ox+dx))+'px';o.style.top=Math.max(50,Math.min(ph.clientHeight-130,oy+dy))+'px'});
- const end=e=>{if(id!==e.pointerId)return;id=null;o.classList.remove('drag');if(!mv){askSheet();return}const ph=$('#ph');S.orb={side:o.offsetLeft+30<ph.clientWidth/2?'l':'r',y:o.offsetTop};save();orbPlace()};
+ window.addEventListener('pointermove',e=>{if(id!==e.pointerId)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!mv&&Math.hypot(dx,dy)<6)return;mv=true;const ph=$('#ph');o.style.left=Math.max(4,Math.min(ph.clientWidth-50,ox+dx))+'px';o.style.top=Math.max(50,Math.min(ph.clientHeight-130,oy+dy))+'px'});
+ const end=e=>{if(id!==e.pointerId)return;id=null;o.classList.remove('drag');if(!mv){askSheet();return}const ph=$('#ph');S.orb={side:o.offsetLeft+23<ph.clientWidth/2?'l':'r',y:o.offsetTop};save();orbPlace()};
  window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end)}
 window.addEventListener('resize',()=>{try{orbPlace()}catch(e){}});
 /* agents */
@@ -2211,8 +2222,8 @@ const AG=()=>S.ag||(S.ag={plan:null,list:[],conn:{gmail:1,wa:1,li:1},log:[]});
 let AGF='you';
 const agChip=k=>{const [n,c]=AGC[k];const on=AG().conn[k];return `<button class="chip${on?' on':''}" data-act="agConn" data-p="${k}" style="${on?'':''}"><span style="width:8px;height:8px;border-radius:50%;background:${c};display:inline-block"></span>${esc(n)}${on?' '+ic('check',13):' · Connect'}</button>`};
 V.agents=()=>{const A=AG();const L=AGT.filter(t=>t.f===AGF);
- const plan=A.plan?`<div class="row" style="margin-top:12px;gap:8px"><span class="tag" style="background:rgba(95,227,255,.18);color:#bff6ff">${A.plan==='trial'?'Trial · 14 days left':'Agents on'}</span><span class="t2">${A.list.length} deployed</span></div>`:`<div class="row" style="gap:8px;margin-top:12px"><button class="btn sm p" style="background:#5fe3ff;color:#06101b" data-act="agTrial">Start 14-day trial</button><button class="btn sm" style="background:rgba(255,255,255,.12);color:#fff" data-act="agPrice">Pricing</button></div>`;
- return{t:'Agents',h:`<div class="pad"><div class="card jv"><div class="row" style="gap:12px"><div class="askhd"><span class="mini" style="width:38px;height:38px"></span></div><div class="grow"><div class="t1" style="color:#fff;font-size:17px">Agents do the busywork. You approve.</div><div class="t2">They draft, import, publish and sync across your connected apps. Nothing is sent or published without your OK.</div></div></div>${plan}</div>
+ const plan=A.plan?`<div class="row" style="margin-top:12px;gap:8px"><span class="tag ok">${A.plan==='trial'?'Trial · 14 days left':'Agents on'}</span><span class="t2">${A.list.length} deployed</span></div>`:`<div class="row" style="gap:8px;margin-top:12px"><button class="btn sm p" data-act="agTrial">Start 14-day trial</button><button class="btn sm" data-act="agPrice">Pricing</button></div>`;
+ return{t:'Agents',h:`<div class="pad"><div class="card"><div class="row" style="gap:12px;align-items:flex-start">${omini(40)}<div class="grow"><div class="t1" style="font-size:17px">Agents do the busywork. You approve.</div><div class="t2">They draft, import, publish and sync across your connected apps. Nothing is sent or published without your OK.</div></div></div>${plan}</div>
  ${A.list.length?`<div class="h3">Deployed</div><div class="grp">${A.list.map(a=>{const t=AGT.find(x=>x.id===a.t)||{ic:'bot'};return `<button class="mi" data-act="agView" data-p="${a.id}"><span class="ix">${ic(t.ic,18)}</span><span class="grow"><span style="font-weight:500">${esc(a.n)}</span><br><span class="t2">${esc(a.tr)} · ${a.runs} run${a.runs===1?'':'s'}</span></span><span class="stp ${a.on?'ok':''}">${a.on?'Running':'Paused'}</span></button>`}).join('')}</div>`:''}
  <div class="h3">Create an agent</div>
  <div class="card"><div class="t1">Describe what you want done</div><textarea class="in" id="agD" rows="3" style="margin-top:8px;height:auto;padding:12px" placeholder="e.g. When I add an event, list it on Luma and BookMyShow and post the link in our WhatsApp community"></textarea><button class="btn p w" style="margin-top:10px" data-act="agCustom">${ic('bot',16)} Create agent</button></div>
@@ -2259,7 +2270,9 @@ function agImp(src){src=src||'li';sheet(`<div class="row" style="gap:10px"><span
 Object.assign(ACT,{
  askOpen:(el,id)=>{closeSheet();go('person',id)},
  askCall:(el,id)=>{const p=P(id);toast(`Calling ${first(p.n)} · Simulated`)},
- askMode:(el,k)=>{ASK.q=($('#askQ')||{}).value||ASK.q;ASK.mode=k;askSheet()},
+ olPick:()=>{ASK.q=($('#askQ')||{}).value||ASK.q;const cur=olKey();sheet(`<h3>Your assistant’s look</h3><p class="t2">It starts from what you told us you do${ENT()?' and switches on your work profile':''}. Pick any look you like.</p><div class="aggrid" style="grid-template-columns:repeat(3,1fr)">${Object.keys(OLOOK).filter(k=>k!=='work'||ENT()).map(k=>`<button class="olook${cur===k?' on':''}" data-act="olSet" data-p="${k}">${omini(44,k)}<span>${OLOOK[k][3]}</span><span class="t2" style="font-size:11px;text-align:center">${OLOOK[k][4]}</span></button>`).join('')}</div>${S.orbLook?'<button class="btn w" style="margin-top:12px" data-act="olSet" data-p="">Match what I do again</button>':''}<button class="btn p w" style="margin-top:8px" data-act="olBack">Back to Ask</button>`)},
+ olSet:(el,k)=>{S.orbLook=k||null;save();orbPlace();ACT.olPick()},
+ olBack:()=>askSheet(),
  askGo:()=>{const q=(($('#askQ')||{}).value||'').trim();ASK.q=q;if(!q)return toast('Say or type what you remember');$('#askR').innerHTML=askResults(q)},
  askEx:(el,q)=>{ASK.q=q;$('#askQ').value=q;$('#askR').innerHTML=askResults(q)},
  askListen:()=>askListen(),
