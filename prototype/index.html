@@ -213,6 +213,29 @@ label.f{display:block;font-size:13px;font-weight:500;color:var(--mu);margin:14px
 .pdots{display:flex;gap:6px;justify-content:center;margin-bottom:16px}.pdots i{width:7px;height:7px;border-radius:9px;background:var(--s3);transition:.3s}.pdots i.on{width:22px;background:var(--pri)}
 .lnk{all:unset;text-decoration:underline;cursor:pointer;color:var(--ink)}
 .orad{position:absolute;left:0;top:0;width:0;height:0;z-index:6;pointer-events:none}.orad .rb{position:absolute;left:-19px;top:-19px;width:38px;height:38px;border-radius:50%;background:var(--s1);color:var(--ink);border:1px solid var(--ln);box-shadow:0 4px 14px rgba(0,0,0,.14);display:flex;align-items:center;justify-content:center;pointer-events:auto;text-decoration:none;cursor:pointer;transform:translate(var(--x),var(--y))}.orad.dn .rb{transform:translate(var(--x),calc(var(--y) * -1))}.orad.pop .rb{animation:rbp .32s cubic-bezier(.2,1.4,.4,1) both;animation-delay:var(--d)}@keyframes rbp{from{transform:translate(0,0) scale(.3);opacity:0}}.orad .rb:active{background:var(--acc);color:var(--ona)}
+#orb{position:absolute;z-index:35;width:60px;height:60px;border-radius:50%;border:0;padding:0;touch-action:none;cursor:grab;background:radial-gradient(circle at 50% 50%,#0e2236 0 38%,#061019 72%);box-shadow:0 0 0 1px rgba(120,225,255,.4),0 0 22px rgba(70,205,255,.55),0 10px 26px rgba(0,0,0,.35);display:grid;place-items:center;transition:left .28s cubic-bezier(.2,.9,.25,1),box-shadow .2s;-webkit-tap-highlight-color:transparent}
+#orb.drag{transition:none;cursor:grabbing;box-shadow:0 0 0 1px rgba(120,225,255,.6),0 0 34px rgba(70,205,255,.8),0 16px 34px rgba(0,0,0,.4)}
+#orb .r1,#orb .r2,#orb .r3{position:absolute;border-radius:50%;pointer-events:none}
+#orb .r1{inset:3px;background:conic-gradient(from 0deg,transparent 0 12%,#5fe3ff 18%,transparent 26% 45%,#5fe3ff 52%,transparent 60% 78%,#b8f6ff 84%,transparent 90%);-webkit-mask:radial-gradient(circle,transparent 63%,#000 65% 73%,transparent 75%);mask:radial-gradient(circle,transparent 63%,#000 65% 73%,transparent 75%);animation:orbspin 5s linear infinite}
+#orb .r2{inset:10px;background:repeating-conic-gradient(rgba(140,235,255,.85) 0 3deg,transparent 3deg 15deg);-webkit-mask:radial-gradient(circle,transparent 66%,#000 68% 80%,transparent 82%);mask:radial-gradient(circle,transparent 66%,#000 68% 80%,transparent 82%);animation:orbspin 9s linear infinite reverse;opacity:.75}
+#orb .r3{inset:20px;background:radial-gradient(circle,#fff 0 18%,#9cf2ff 32%,#2bc4f5 58%,rgba(20,140,220,0) 72%);animation:orbpulse 2.6s ease-in-out infinite}
+@keyframes orbspin{to{transform:rotate(360deg)}}
+@keyframes orbpulse{0%,100%{transform:scale(.86);opacity:.85}50%{transform:scale(1.06);opacity:1}}
+@media (prefers-reduced-motion:reduce){#orb .r1,#orb .r2,#orb .r3,.orbbig .r1,.orbbig .r2,.orbbig .r3{animation:none}}
+.orbbig{position:relative;width:96px;height:96px;border-radius:50%;margin:6px auto 4px;background:radial-gradient(circle,#0e2236 0 38%,#061019 72%);box-shadow:0 0 0 1px rgba(120,225,255,.4),0 0 30px rgba(70,205,255,.5);border:0;display:block;cursor:pointer}
+.orbbig .r1{position:absolute;inset:4px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 12%,#5fe3ff 18%,transparent 26% 45%,#5fe3ff 52%,transparent 60% 78%,#b8f6ff 84%,transparent 90%);-webkit-mask:radial-gradient(circle,transparent 63%,#000 65% 73%,transparent 75%);mask:radial-gradient(circle,transparent 63%,#000 65% 73%,transparent 75%);animation:orbspin 5s linear infinite}
+.orbbig .r2{position:absolute;inset:16px;border-radius:50%;background:repeating-conic-gradient(rgba(140,235,255,.85) 0 3deg,transparent 3deg 15deg);-webkit-mask:radial-gradient(circle,transparent 66%,#000 68% 80%,transparent 82%);mask:radial-gradient(circle,transparent 66%,#000 68% 80%,transparent 82%);animation:orbspin 9s linear infinite reverse}
+.orbbig .r3{position:absolute;inset:32px;border-radius:50%;background:radial-gradient(circle,#fff 0 18%,#9cf2ff 32%,#2bc4f5 58%,rgba(20,140,220,0) 72%);animation:orbpulse 2.6s ease-in-out infinite}
+.orbbig.live .r3{animation:orbpulse .7s ease-in-out infinite}
+.orbbig.live{box-shadow:0 0 0 2px rgba(120,225,255,.7),0 0 46px rgba(70,205,255,.85)}
+.askhd{display:flex;align-items:center;gap:10px}
+.askhd .mini{width:30px;height:30px;border-radius:50%;flex:none;background:radial-gradient(circle,#fff 0 12%,#9cf2ff 26%,#2bc4f5 46%,#0e2236 62%,#061019 80%);box-shadow:0 0 12px rgba(70,205,255,.6)}
+.agtile{display:flex;flex-direction:column;gap:6px;text-align:left;padding:14px;border-radius:18px;border:1px solid var(--ln);background:var(--s1);box-shadow:var(--sh);min-width:0}
+.aggrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.jv{background:radial-gradient(120% 140% at 100% 0%,#123a55 0%,#081521 55%,#05090f 100%);color:#e8fbff;border:0;box-shadow:0 0 0 1px rgba(120,225,255,.25)}
+.jv .t2{color:rgba(220,245,255,.72)}
+.stp{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--s2);color:var(--mu)}
+.stp.run{background:rgba(43,196,245,.16);color:#0b86b3}.stp.ok{background:rgba(30,127,85,.14);color:var(--good)}.stp.wait{background:rgba(224,161,0,.16);color:#9a6b00}
 </style>
 </head>
 <body>
@@ -255,6 +278,8 @@ const av=(p,s=42,ex='')=>`<div class="av" style="${ex}background:${ha(avc(p.id),
 
 /* ---------- icons (one stroke weight, rounded) ---------- */
 const IP={
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
+ bot:'<rect x="4.5" y="8" width="15" height="11" rx="3.5"/><path d="M12 8V4.5M9 13h.01M15 13h.01M9.5 16.5h5"/><circle cx="12" cy="3.6" r="1"/>',
 search:'<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
 play:'<rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10.5 5-3v9l-5-3"/>',
 pulse:'<path d="M2 12h4l2.5-6 4 12 2.5-6H22"/>',
@@ -409,7 +434,8 @@ function seed(){const now=Date.now();return{
   mk('nb','Nikhil Bhat','Co-founder','Quillstack',['blrf','hh'],'Founder meetup, Koramangala',33,22,'radar','Hiring engineers',null),
   mk('ts','Tara Sen','Professor','Kestrel School of Product',['ipl'],'Campus',300,40,'import','Open to mentoring',null),
   mk('sk','Sameer Khan','Community lead','Greenleaf Co-work',['blrf'],'Greenleaf Co-work',150,58,'qr','Hosting founder events','New',80000),
-  mk('rg','Riya Ghosh','Creator','Independent',['conv'],'Convergence 2026',19,19,'radar','Collabs with creators',null)],
+  mk('rg','Riya Ghosh','Creator','Independent',['conv'],'Convergence 2026',19,19,'radar','Collabs with creators',null),
+  mk('bf','Rahul Verma','Relationship Manager','Bajaj Finance',['blrf'],'Fintech meetup, Koramangala',61,45,'qr','Offering loans to early-stage startups',null,0,'Can help with working-capital loans.')],
  near:[
   {id:'kv',n:'Kavya Reddy',r:'Angel investor',c:'Independent',intent:'Investing in pre-seed',dist:22,ang:1.1,cir:'blrf',mut:4,st:'in'},
   {id:'iv',n:'Ishaan Verma',r:'Product Manager',c:'Orbitly',intent:'Open to coffee chats',dist:35,ang:2.6,cir:'conv',mut:2,st:''},
@@ -502,6 +528,7 @@ function render(keep){
  $('#nav').innerHTML=[['pulse','Pulse','pulse'],['circles','Circle','orbit'],['share','Connect','tap'],['inbox','Inbox','mail'],['me','Me','me']].map(([k,l,i])=>k==='share'?`<button class="fabw${tb===k?' on':''}" data-tab="share" aria-label="Connect: share, scan or radar"><span class="fab">${ic('tap',26)}</span><span>${l}</span></button>`:`<button class="${tb===k?'on':''}" data-tab="${k}" aria-current="${tb===k?'page':'false'}" style="position:relative">${ic(i,24)}<span>${l}</span>${k==='inbox'&&unread?`<b class="nb">${unread}</b>`:''}${k==='me'&&S.seenVer!==APPV?'<i class="newdot"></i>':''}</button>`).join('');
  const swm=$('#sidewm');if(swm)swm.innerHTML=wm(26);
  if(r.after)r.after();
+ try{orbPlace()}catch(e){console.warn(e)}
  save();
 }
 
@@ -812,6 +839,7 @@ V.me=()=>{const act=S.ledger.filter(l=>l.st==='active').length;
  <div class="h3">${BIZ()?'Work · '+esc(S.acct.org):ENT()?esc(S.acct.org):'Stay in touch'}</div><div class="grp">
  ${BIZ()?mi('cal','Event Studio','Plan an event: audience, venue, swag, toolkit','studio')+mi('layers','Partner dashboard','Check-ins, connections made, reports, badges, sponsors','partner'):''}
  ${BIZ()?mi('leads','Leads & pipeline',`${S.people.filter(p=>p.stage).length} leads · ₹${(S.people.reduce((a,p)=>a+(p.stage&&p.stage!=='Won'?p.val:0),0)/1e5).toFixed(1)} L open`,'leads')+mi('plug','CRM & integrations',`${Object.values(S.integ).filter(Boolean).length} connected`,'integ'):''}
+ ${mi('bot','Agents',`${(S.ag&&S.ag.list.length)?S.ag.list.length+' deployed · ':''}Drafts, imports, publishing across your apps`,'agents')}
  ${mi('mail','Inbox',`${S.inbox.filter(m=>m.dir==='in'&&!m.r).length} unread notes`,'inbox')}
  ${mi('cal','Meetings',`${(S.meets||[]).length} scheduled · Zoom, Meet, Teams, Webex`,'meets')}
  ${mi('tools','Productivity',`${S.tasks.filter(t=>!t.done).length} follow-ups · notes · scheduling`,'tools')}</div>
@@ -1295,8 +1323,9 @@ function drawTour(el,st){const ph=$('#ph').getBoundingClientRect(),r=el.getBound
 function endTour(){TRT.forEach(clearTimeout);TR=null;const o=$('#tour');o.className='';o.innerHTML='';S.toured=1;save();tab('pulse');if(S.seenVer!==APPV)setTimeout(whatsNew,500)}
 
 /* ================= WHAT'S NEW ================= */
-const APPV='0.22';
+const APPV='0.23';
 const CHANGES=[
+ {v:'0.23',d:'26 Dec 2026',t:'Ask and Agents, in one floating orb',n:['A glowing orb floats over every screen. Drag it anywhere; it docks to the nearest edge','Ask: type or speak what you remember (“someone from Bajaj Finance I met 2 months ago”) and get the matching people, with why each matched','Agents: create one by describing it, or deploy a ready-made one. Every agent asks before it sends or publishes','For organisers and teams: Publish everywhere drops your event once and lists it on Luma, BookMyShow, Eventbrite, LinkedIn Events and more, then keeps tickets in sync','For you: follow-up email drafts, WhatsApp messages ready to send, and profile import from LinkedIn, Blinq or Popl','Agents are paid: ₹199 a month for individuals, ₹99 per seat for organisers and teams (placeholder prices, 14-day trial)'],g:['ask','ask:demo','go:agents','agf:org','agf:you','go:agents'],b:'Finding someone meant scrolling, and repetitive work like listing events or writing follow-ups was all manual.'},
  {v:'0.22',d:'23 Dec 2026',t:'Concerts and brand deals in Event Studio',n:['Event Studio now starts with what you’re planning: a conference, community or exhibition, or a concert, show or screening','Concerts get their own audiences (by music and film taste), bigger venues and merch','New Brands step: brands matched to your audience with a fit score; pick a package for each (title sponsor, stage branding, booth, app challenge, merch, perk)','The quote shows brand income you’d keep and your net cost or profit; NetwArc takes 15% only when a deal closes','Host an event is now in Me › Events too, for creators and everyone'],g:['studio:biz:0','studio:show:1','studio:show:3','studio:show:6','tab:me'],b:'Event Studio only planned costs, and only for business events.'},
  {v:'0.21',d:'23 Dec 2026',t:'Search everyone, meet online',n:['Search anyone from Circle: your circles, event circles, people at your events, or anyone on NetwArc who chose to be findable','People you’re not connected to show only their public card, with Wave to connect','Circle › List now separates My circles from Event circles','Choose who can find you in search: everyone, people at your events, or no one','Schedule a meeting from anyone’s card: NetwArc Meet, Zoom, Google Meet, Teams or Webex','Connect meeting apps so people’s cards show next to their names in calls, and swap cards with everyone in the call','Save an online call or event as a circle'],g:['go:search','go:search','list','tab:me','go:meets','ct:meet','go:call'],b:'You could only find people you had already met, and online meetings weren’t part of NetwArc.'},
  {v:'0.20',d:'23 Dec 2026',t:'Ten ways for organisers to pay',n:['Plans › For event organisers now has “Choose how you pay”: freemium, per event, per attendee, annual, ticket revenue share, sponsor-funded, pay per result, hardware bundle, enterprise and pilot','Pick your kind of organiser (school, conference, community, accelerator, student club, company) to see the models that fit you best','Move the sliders for attendees, events a year and ticket price, and every model shows a sample price for your events','Each way to pay lists exactly what you get with it'],g:['plans:org','plans:org','plans:org','plans:org'],b:'Organisers saw three fixed plans with no way to match how they actually buy.'},
@@ -1332,6 +1361,8 @@ function tryGo(sp){closeSheet();const [k,a,b]=sp.split(':');
  else if(k==='settings')go('settings');
  else if(k==='ct'){CT=a;go('connectors')}
  else if(k==='list'){O.cv='list';tab('circles')}
+ else if(k==='ask'){askSheet(a==='demo'?ASK_EX[0]:'');return}
+ else if(k==='agf'){AGF=a;go('agents')}
  else if(k==='studio'){if(a&&a!==ES.type)ACT.esType(null,a);ES.step=+b||0;go('studio')}}
 const tryBtn=sp=>sp?`<button class="btn sm" style="flex:none" data-act="tryIt" data-p="${sp}">Try it ${ic('chev',12)}</button>`:'';
 function whatsNew(){S.seenVer=APPV;save();const c=CHANGES[0];
@@ -2110,7 +2141,156 @@ $('#jump').innerHTML=J.map(([l,t,v,p])=>`<button data-${t}="${v}"${p?` data-p="$
 function migrateProf(){if(S.profV===2)return;S.profV=2;if(!S.acct||!S.acct.works&&!S.acct.work)return;const L=WORKS(),st=PST();const cur=pKey();
  if(cur!=='me'){st.me=Object.assign(st.me||{},{personas:(st.me&&st.me.personas&&st.me.personas.length)?st.me.personas:S.personas});PKEYS.forEach(x=>st.me[x]=S[x]);const w=L.find(x=>x.id===cur);if(w){const D=profSeed(w);PKEYS.forEach(x=>S[x]=D[x])}}
  L.forEach(w=>{if(w.id!==cur&&st[w.id]&&!st[w.id].people)Object.assign(st[w.id],profSeed(w))})}
-function start(d){S=(d&&d.v===2)?d:load();{const th=S.theme||'light';if(th==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=th}if(!S.done)S.done=[];S.people.forEach(ensureMo);if(!S.mail)S.mail=seedMail();if(!S.bag)S.bag=[];if(!S.plan)S.plan='free';try{migrateProf()}catch(e){console.warn(e)}try{const fixH=L=>(L||[]).forEach(c=>{if(c.id==='conv'&&!c.host)c.host={by:'Convergence organisers',att:2140,how:'Joined by scanning the entry QR'}});fixH(S.circles);Object.values(S.pst||{}).forEach(t=>fixH(t.circles))}catch(e){}if(S.onb&&S.seenVer!==APPV)setTimeout(whatsNew,900);if(!S.inbox){S.inbox=seedInbox();S.notifs.unshift({id:'x0',ic:'mail',t:'<b>Ananya Rao</b> sent you a note: Offsite pilot dates',ts:Date.now()-5*3600e3,r:0,act:['go','inbox']})}window.claude?.hot?.snapshot?.(()=>S);render();if(!S.onb){OB=0;onb()}}
+/* ---------- Ask (AI search) + Agents, behind one floating orb ---------- */
+const ASK={mode:'type',q:'',last:null};
+const ASK_EX=['Someone I connected with 2 months ago works at Bajaj Finance','People I met at Convergence','Founders I met recently','The investor from the founder lounge','Who was hiring engineers?'];
+const ASK_STOP=new Set('someone somebody connected connect connection connections with who whom works work working worked at the event events met meet meeting recently months month ago could would share list contacts contact please me my person people that from show find give get he she they him her his their name names remember dont don\'t do did guy girl one two three four five six of and in a an for is was about around some what which whose company it this last week weeks year years day days can you all there been time recent just simply i we our us to on had has have also maybe think like any those these them was were are am be lately today yesterday by via named called'.split(' '));
+const NUMW={a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,couple:2,few:3};
+function askTime(s){let lo=0,hi=1e9,lb='';const m=s.match(/(\d+|an?|one|two|three|four|five|six|seven|eight|nine|ten|couple|few)\s*(?:of\s*)?(day|week|month|year)s?\s*(?:ago|back|before)/);
+ if(m){const n=+m[1]||NUMW[m[1]]||1,u={day:1,week:7,month:30,year:365}[m[2]],c=n*u;lo=Math.max(0,Math.floor(c*.6)-3);hi=Math.ceil(c*1.45)+5;lb=`about ${n} ${m[2]}${n>1?'s':''} ago`}
+ else if(/\btoday\b/.test(s)){hi=1;lb='today'}else if(/\byesterday\b/.test(s)){hi=2;lb='yesterday'}
+ else if(/last week/.test(s)){lo=3;hi=16;lb='last week'}else if(/last month/.test(s)){lo=14;hi=50;lb='last month'}
+ else if(/recent|lately|this week|few days|new connection/.test(s)){hi=21;lb='recently'}
+ return {lo,hi,lb,on:!!lb}}
+function askSearch(q){const s=q.toLowerCase().replace(/[’']/g,"'");const T=askTime(s);
+ const toks=[...new Set(s.replace(/[^a-z0-9& ]/g,' ').split(/\s+/).filter(w=>w.length>=3&&!ASK_STOP.has(w)&&!/^\d+$/.test(w)))];
+ const rx=w=>new RegExp('\\b'+w.replace(/[^a-z0-9]/g,''),'i');
+ const R=S.people.map(p=>{const cis=(p.ci||[]).map(id=>{const c=C(id);return c?c.n:''}).join(' ');
+  const F=[['c',p.c,4],['n',p.n,4],['m',p.met+' '+cis,3],['r',p.r,2],['i',p.intent||'',1.5],['o',p.note||'',1]];
+  let sc=0,hit=0;const why={};toks.forEach(w=>{let got=0;F.forEach(([k,v,wt])=>{if(v&&rx(w).test(v)){sc+=wt;got=1;why[k]=1}});hit+=got});
+  return {p,sc,hit,why}}).filter(x=>!T.on||(x.p.d>=T.lo&&x.p.d<=T.hi));
+ let L;if(toks.length){const mx=Math.max(0,...R.map(x=>x.hit));L=mx?R.filter(x=>x.hit===mx):[]}else L=T.on?R:[];
+ L.sort((a,b)=>b.sc-a.sc||a.p.d-b.p.d);return {L,T,toks}}
+const askWhy=(x,T)=>{const p=x.p,c=[];if(x.why.c)c.push('Works at '+p.c);if(x.why.n)c.push('Name match');if(x.why.m)c.push('Met at '+p.met.split('·')[0].trim());if(x.why.r)c.push(p.r);if(x.why.i)c.push(p.intent);if(x.why.o)c.push('From your note');c.push(`Met ${p.d===0?'today':p.d+' days ago'}`);return c.slice(0,3)};
+function askIntent(s){s=s.toLowerCase();if(/(publish|list|post).*(event|ticket)|bookmyshow|book my show|luma|eventbrite|townscript/.test(s))return 'pub';if(/whats ?app/.test(s))return 'wa';if(/\b(import|bring in|pull)\b.*(profile|linkedin|blinq|popl|dot|card)/.test(s))return 'imp';if(/\b(draft|write|send)\b.*\b(e-?mail|mail|note|follow)/.test(s)||/^e-?mail\b/.test(s))return 'mail';if(/(create|make|build|deploy).*agent/.test(s))return 'new';return null}
+function askResults(q){const it=askIntent(q);if(it){const nm={pub:'Publish your event on every ticketing site',wa:'Draft a WhatsApp message and open WhatsApp',imp:'Import your profile from another app',mail:'Draft a follow-up email',new:'Create a new agent'}[it];
+  return `<div class="card jv" style="margin-top:12px"><div class="row" style="gap:10px"><span class="ix" style="background:rgba(95,227,255,.16);color:#9cf2ff">${ic('bot',18)}</span><div class="grow"><div class="t1" style="color:#fff">This is a job for an agent</div><div class="t2">${esc(nm)}</div></div></div><button class="btn p w" style="margin-top:12px;background:#5fe3ff;color:#06101b" data-act="agFromAsk" data-p="${it}">Hand it to an agent</button></div>`}
+ const {L,T,toks}=askSearch(q);ASK.last=L.map(x=>x.p.id);
+ if(!L.length)return `<div class="card" style="margin-top:12px"><div class="t1">No one matched that</div><p class="t2" style="margin:6px 0 0">Try a company, an event or place, a role, or roughly when you met (“3 weeks ago”).</p></div>`;
+ const bits=[];if(toks.length)bits.push('“'+toks.join(' ')+'”');if(T.on)bits.push('connected '+T.lb);
+ return `<div class="t2" style="margin:14px 2px 6px">Found <b style="color:var(--ink)">${L.length} ${L.length===1?'person':'people'}</b>${bits.length?' matching '+bits.map(esc).join(', '):''}</div>
+ <div class="grp">${L.slice(0,12).map(x=>{const p=x.p;return `<div class="mi" style="align-items:flex-start"><button style="all:unset;display:flex;gap:12px;flex:1;min-width:0;cursor:pointer" data-act="askOpen" data-p="${p.id}">${av(p,40)}<span class="grow" style="min-width:0"><span style="font-weight:600">${esc(p.n)}</span><br><span class="t2">${esc(p.r)} · ${esc(p.c)}</span><span class="chips wrap" style="margin-top:6px;gap:4px">${askWhy(x,T).map(w=>`<span class="tag">${esc(w)}</span>`).join('')}</span></span></button>
+  <div class="row" style="gap:6px;flex:none"><button class="ib" data-act="compose" data-p="${p.id}" aria-label="Message ${esc(first(p.n))}">${ic('send',18)}</button>${p.shared.includes('phone')?`<button class="ib" data-act="askCall" data-p="${p.id}" aria-label="Call ${esc(first(p.n))}">${ic('phone',18)}</button>`:''}</div></div>`}).join('')}</div>
+ ${L.length>1?`<button class="btn w" style="margin-top:10px" data-act="agFromAsk" data-p="mail">${ic('bot',16)} Draft a follow-up to all ${L.length}</button>`:''}`}
+function askSheet(pre){if(pre!=null)ASK.q=pre;const sp=ASK.mode==='speak';
+ sheet(`<div class="askhd"><span class="mini"></span><div class="grow"><h3 style="margin:0">Ask ${esc(bn())}</h3><div class="t2">Find anyone from what you remember</div></div><button class="btn sm" data-act="agOpen">${ic('bot',16)} Agents</button></div>
+ <div class="seg" style="margin-top:14px">${[['type','Type'],['speak','Speak']].map(([k,l])=>`<button class="${ASK.mode===k?'on':''}" data-act="askMode" data-p="${k}">${ic(k==='type'?'edit':'mic',15)} ${l}</button>`).join('')}</div>
+ ${sp?`<button class="orbbig" id="askMic" data-act="askListen" aria-label="Tap and speak"><span class="r1"></span><span class="r2"></span><span class="r3"></span></button><div class="t2" id="askLs" style="text-align:center">Tap and speak</div>`:''}
+ <div class="row" style="gap:8px;margin-top:12px"><input class="in grow" id="askQ" placeholder="e.g. someone from Bajaj Finance I met 2 months ago" value="${esc(ASK.q)}" autocomplete="off"><button class="btn p" data-act="askGo" aria-label="Search">${ic('search',18)}</button></div>
+ <div class="chips" style="margin-top:10px">${ASK_EX.map(e=>`<button class="chip" data-act="askEx" data-p="${esc(e)}">${esc(e)}</button>`).join('')}</div>
+ <div id="askR">${ASK.q?askResults(ASK.q):''}</div>
+ <p class="t2" style="margin-top:14px;font-size:12px">Ask searches only your own connections and notes, on your current profile. Nothing leaves your account.</p>`);
+ const i=$('#askQ');if(i){i.onkeydown=e=>{if(e.key==='Enter')ACT.askGo()};if(!sp)setTimeout(()=>i.focus(),250)}}
+let ASR=null;
+function askListen(){const b=$('#askMic'),ls=$('#askLs');if(!b)return;const SR=window.SpeechRecognition||window.webkitSpeechRecognition;b.classList.add('live');ls.textContent='Listening…';
+ const fake=()=>{const t=ASK_EX[0];let k=0;const iv=setInterval(()=>{k+=3;$('#askQ')&&($('#askQ').value=t.slice(0,k));if(k>=t.length){clearInterval(iv);b.classList.remove('live');ls.textContent='Tap and speak · Simulated';ACT.askGo()}},40)};
+ if(!SR){setTimeout(fake,700);return}
+ try{ASR=new SR();ASR.lang='en-IN';ASR.interimResults=true;let fin='';ASR.onresult=e=>{fin=[...e.results].map(r=>r[0].transcript).join(' ');$('#askQ').value=fin};ASR.onerror=()=>{ASR=null;fake()};ASR.onend=()=>{b.classList.remove('live');ls.textContent='Tap and speak';if(fin)ACT.askGo()};ASR.start()}catch(e){fake()}}
+/* floating, draggable orb */
+function orbPlace(){const ph=$('#ph');let o=$('#orb');if(!o){o=document.createElement('button');o.id='orb';o.setAttribute('aria-label','Ask NetwArc or run an agent. Drag to move.');o.innerHTML='<span class="r1"></span><span class="r2"></span><span class="r3"></span>';ph.appendChild(o);orbDrag(o)}
+ const hide=['call','evapp'].includes(NAV.v)||!S.onb;o.style.display=hide?'none':'grid';if(hide)return;
+ const W=ph.clientWidth,H=ph.clientHeight,st=S.orb||(S.orb={side:'r',y:H-190});const y=Math.max(70,Math.min(H-150,st.y));o.style.top=y+'px';o.style.left=(st.side==='l'?12:W-72)+'px'}
+function orbDrag(o){let sx,sy,ox,oy,mv=false,id=null;
+ o.addEventListener('pointerdown',e=>{id=e.pointerId;sx=e.clientX;sy=e.clientY;ox=o.offsetLeft;oy=o.offsetTop;mv=false;o.classList.add('drag');e.preventDefault()});
+ window.addEventListener('pointermove',e=>{if(id!==e.pointerId)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!mv&&Math.hypot(dx,dy)<6)return;mv=true;const ph=$('#ph');o.style.left=Math.max(4,Math.min(ph.clientWidth-64,ox+dx))+'px';o.style.top=Math.max(50,Math.min(ph.clientHeight-130,oy+dy))+'px'});
+ const end=e=>{if(id!==e.pointerId)return;id=null;o.classList.remove('drag');if(!mv){askSheet();return}const ph=$('#ph');S.orb={side:o.offsetLeft+30<ph.clientWidth/2?'l':'r',y:o.offsetTop};save();orbPlace()};
+ window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end)}
+window.addEventListener('resize',()=>{try{orbPlace()}catch(e){}});
+/* agents */
+const AGT=[
+ {id:'pub',f:'org',ic:'cal',n:'Publish everywhere',d:'Drop your event once. The agent lists it on Luma, BookMyShow, Eventbrite and more, and keeps tickets in sync.',tr:'When you drop event details',tools:['luma','bms','eb','town','dist','meetup','lie']},
+ {id:'sync',f:'org',ic:'layers',n:'Ticket sync',d:'Pulls sales from every ticketing site into one check-in list and your event circle.',tr:'Every 15 minutes during sales',tools:['luma','bms','eb']},
+ {id:'route',f:'org',ic:'leads',n:'Lead router',d:'Sends booth and event leads to your CRM, assigns a rep and drafts the first follow-up.',tr:'When a lead is captured',tools:['hub','sf','slack']},
+ {id:'rep',f:'org',ic:'brief',n:'Sponsor report',d:'Builds the networking report after each event and emails it to your sponsors.',tr:'The day after an event',tools:['gmail','slides']},
+ {id:'mail',f:'you',ic:'mail',n:'Follow-up drafter',d:'After an event, drafts a personal follow-up email to each new connection for you to send.',tr:'The evening after an event',tools:['gmail','outlook']},
+ {id:'wa',f:'you',ic:'send',n:'WhatsApp sender',d:'Writes the message and opens WhatsApp with it ready. You press send.',tr:'When you ask',tools:['wa']},
+ {id:'imp',f:'you',ic:'imp',n:'Profile importer',d:'Reads your LinkedIn or another card app and fills your identity, field by field, with your approval.',tr:'When you ask',tools:['li','blinq','popl']},
+ {id:'nudge',f:'you',ic:'clock',n:'Stay-in-touch nudger',d:'Spots people drifting away and drafts a short note at the right moment.',tr:'Every Monday',tools:['gmail','wa']}];
+const AGC={luma:['Luma','#111214'],bms:['BookMyShow','#D6213A'],eb:['Eventbrite','#F05537'],town:['Townscript','#2F6FDE'],dist:['District','#6B3FD8'],meetup:['Meetup','#E0393E'],lie:['LinkedIn Events','#0A66C2'],hub:['HubSpot','#FF7A59'],sf:['Salesforce','#00A1E0'],slack:['Slack','#4A154B'],gmail:['Gmail','#D93025'],outlook:['Outlook','#0F6CBD'],slides:['Google Slides','#F4B400'],wa:['WhatsApp','#1FA855'],li:['LinkedIn','#0A66C2'],blinq:['Blinq','#111214'],popl:['Popl','#111214']};
+const AG=()=>S.ag||(S.ag={plan:null,list:[],conn:{gmail:1,wa:1,li:1},log:[]});
+let AGF='you';
+const agChip=k=>{const [n,c]=AGC[k];const on=AG().conn[k];return `<button class="chip${on?' on':''}" data-act="agConn" data-p="${k}" style="${on?'':''}"><span style="width:8px;height:8px;border-radius:50%;background:${c};display:inline-block"></span>${esc(n)}${on?' '+ic('check',13):' · Connect'}</button>`};
+V.agents=()=>{const A=AG();const L=AGT.filter(t=>t.f===AGF);
+ const plan=A.plan?`<div class="row" style="margin-top:12px;gap:8px"><span class="tag" style="background:rgba(95,227,255,.18);color:#bff6ff">${A.plan==='trial'?'Trial · 14 days left':'Agents on'}</span><span class="t2">${A.list.length} deployed</span></div>`:`<div class="row" style="gap:8px;margin-top:12px"><button class="btn sm p" style="background:#5fe3ff;color:#06101b" data-act="agTrial">Start 14-day trial</button><button class="btn sm" style="background:rgba(255,255,255,.12);color:#fff" data-act="agPrice">Pricing</button></div>`;
+ return{t:'Agents',h:`<div class="pad"><div class="card jv"><div class="row" style="gap:12px"><div class="askhd"><span class="mini" style="width:38px;height:38px"></span></div><div class="grow"><div class="t1" style="color:#fff;font-size:17px">Agents do the busywork. You approve.</div><div class="t2">They draft, import, publish and sync across your connected apps. Nothing is sent or published without your OK.</div></div></div>${plan}</div>
+ ${A.list.length?`<div class="h3">Deployed</div><div class="grp">${A.list.map(a=>{const t=AGT.find(x=>x.id===a.t)||{ic:'bot'};return `<button class="mi" data-act="agView" data-p="${a.id}"><span class="ix">${ic(t.ic,18)}</span><span class="grow"><span style="font-weight:500">${esc(a.n)}</span><br><span class="t2">${esc(a.tr)} · ${a.runs} run${a.runs===1?'':'s'}</span></span><span class="stp ${a.on?'ok':''}">${a.on?'Running':'Paused'}</span></button>`}).join('')}</div>`:''}
+ <div class="h3">Create an agent</div>
+ <div class="card"><div class="t1">Describe what you want done</div><textarea class="in" id="agD" rows="3" style="margin-top:8px;height:auto;padding:12px" placeholder="e.g. When I add an event, list it on Luma and BookMyShow and post the link in our WhatsApp community"></textarea><button class="btn p w" style="margin-top:10px" data-act="agCustom">${ic('bot',16)} Create agent</button></div>
+ <div class="seg" style="margin-top:16px">${[['you','For you'],['org','For organisers & teams']].map(([k,l])=>`<button class="${AGF===k?'on':''}" data-act="agF" data-p="${k}">${l}</button>`).join('')}</div>
+ <div class="aggrid">${L.map(t=>`<button class="agtile" data-act="agSetup" data-p="${t.id}"><span class="ix">${ic(t.ic,18)}</span><span class="t1" style="font-size:14.5px">${esc(t.n)}</span><span class="t2" style="font-size:12.5px">${esc(t.d)}</span></button>`).join('')}</div>
+ <div class="h3">Apps agents can use</div><p class="t2" style="margin:-4px 2px 8px">Connected through MCP connectors. Agents only get the access you grant.</p>
+ <div class="chips wrap">${Object.keys(AGC).map(agChip).join('')}</div>
+ <p class="t2" style="margin-top:14px">Sample agents, apps and prices. Connections and runs are simulated.</p></div>`}};
+function agNeed(then){if(AG().plan){then();return}sheet(`<h3>Agents are part of Pro</h3><p class="t2">Individuals: Pro with Agents, ₹199 a month. Organisers and teams: ₹99 per seat a month. Placeholder prices.</p><button class="btn p w" style="margin-top:12px" data-act="agTrial" data-p="go">Start 14-day free trial</button>`);AGNEXT=then}
+let AGNEXT=null;
+function agDeploy(tid,name,tr){const A=AG();const t=AGT.find(x=>x.id===tid);const a={id:'a'+uid(),t:tid,n:name||t.n,tr:tr||t.tr,on:1,runs:0,ts:Date.now()};A.list.unshift(a);A.log.unshift({a:a.id,t:'Deployed',ts:Date.now()});save();return a}
+function agSetupSheet(id){const t=AGT.find(x=>x.id===id);sheet(`<div class="row" style="gap:10px"><span class="ix">${ic(t.ic,18)}</span><h3 class="grow" style="margin:0">${esc(t.n)}</h3></div><p class="t2">${esc(t.d)}</p>
+ <div class="grp"><div class="mi"><span class="ix">${ic('clock',18)}</span><span class="grow"><span style="font-weight:500">Runs</span><br><span class="t2">${esc(t.tr)}</span></span></div>
+ <label class="mi"><span class="ix">${ic('shield',18)}</span><span class="grow"><span style="font-weight:500">Ask me before sending or publishing</span><br><span class="t2">Always on for anything that leaves your account</span></span><input type="checkbox" class="sw" checked disabled></label></div>
+ <div class="h3">Uses</div><div class="chips wrap">${t.tools.map(agChip).join('')}</div>
+ <button class="btn p w" style="margin-top:16px" data-act="agDeploy" data-p="${t.id}">Deploy agent</button>${['pub','mail','wa','imp'].includes(t.id)?`<button class="btn w" style="margin-top:8px" data-act="agRun" data-p="${t.id}">Run it once now</button>`:''}`)}
+/* publish-everywhere run */
+let AP={step:0,txt:'Convergence 2027 — product leadership conference\n14 November 2027, 9:30 am to 6 pm\nCMR Institute of Technology, Bengaluru\nTickets: Early bird ₹1,499 (300), Standard ₹2,499 (900), Founders pass ₹4,999 (100)\nTalks, workshops, startup showcase, networking powered by NetwArc',pl:{luma:1,bms:1,eb:1,lie:1,town:0,dist:0,meetup:0},st:{},auto:{sync:1,close:1,daily:0}};
+V.agpub=()=>{const st=AP.step;let b='';const plats=Object.keys(AP.pl).filter(k=>AP.pl[k]);
+ if(st===0)b=`<div class="t1">Drop your event</div><div class="t2">Paste the details, or drop a poster, PDF or brochure. The agent reads it.</div>
+  <button class="card" style="width:100%;margin-top:10px;border-style:dashed;text-align:center;padding:18px" data-act="apDrop"><span class="ix" style="margin:0 auto">${ic('folder',18)}</span><div class="t2" style="margin-top:6px">${AP.file?esc(AP.file)+' · attached':'Drop a file or tap to choose'}</div></button>
+  <textarea class="in" id="apT" rows="6" style="margin-top:10px;height:auto;padding:12px">${esc(AP.txt)}</textarea>`;
+ else if(st===1)b=`<div class="t1">The agent read this</div><div class="grp" style="margin-top:8px">${[['Title','Convergence 2027'],['Date','Sun 14 Nov 2027 · 9:30 am–6 pm'],['Venue','CMR Institute of Technology, Bengaluru'],['Tickets','3 tiers · 1,300 seats · ₹1,499–₹4,999'],['Category','Conference · Business · Technology']].map(([k,v])=>`<div class="mi"><span class="grow"><span class="t2">${k}</span><br><span style="font-weight:500">${v}</span></span>${ic('check',16)}</div>`).join('')}</div>
+  <div class="h3">Where should it go?</div><div class="grp">${['luma','bms','eb','lie','town','dist','meetup'].map(k=>{const [n,c]=AGC[k];const con=AG().conn[k];return `<label class="mi"><span class="ix" style="background:${c};color:#fff;font-weight:700">${n[0]}</span><span class="grow"><span style="font-weight:500">${n}</span><br><span class="t2">${con?'Connected':'Not connected · connects when you continue'}</span></span><input type="checkbox" class="sw" data-act="apPl" data-p="${k}" ${AP.pl[k]?'checked':''}></label>`}).join('')}</div>`;
+ else{b=`<div class="t1">${st===2?'The plan':'Running'}</div><div class="t2">${st===2?'Each listing is drafted for you to check before it goes live.':'You approve each listing before it goes live.'}</div>
+  <div class="grp" style="margin-top:8px">${plats.map(k=>{const [n,c]=AGC[k];const s=AP.st[k]||'plan';const lab={plan:['Planned',''],draft:['Drafting…','run'],review:['Ready for review','wait'],live:['Live','ok'],sub:['Submitted for review','wait']}[s];
+   return `<div class="mi" style="align-items:flex-start"><span class="ix" style="background:${c};color:#fff;font-weight:700">${n[0]}</span><span class="grow"><span style="font-weight:500">${n}</span><br><span class="t2">Create listing · upload poster · add 3 ticket tiers · link check-in to NetwArc</span>${s==='live'?`<br><span class="t2" style="color:var(--good)">${n.toLowerCase().replace(/ /g,'')}.example/convergence-2027</span>`:''}${s==='sub'?'<br><span class="t2">BookMyShow reviews new organisers, usually 1–2 days</span>':''}${s==='review'?`<div class="row" style="gap:6px;margin-top:8px"><button class="btn sm p" data-act="apOk" data-p="${k}">Approve and publish</button><button class="btn sm" data-act="apPrev" data-p="${k}">Preview</button></div>`:''}</span><span class="stp ${lab[1]}">${lab[0]}</span></div>`}).join('')}</div>
+  ${st===3&&plats.every(k=>['live','sub'].includes(AP.st[k]))?`<div class="h3">Keep it in sync</div><div class="grp">${[['sync','Sync ticket sales from every site into one check-in list'],['close','Close every listing when tickets sell out'],['daily','Post a daily sales summary to WhatsApp or Slack']].map(([k,l])=>`<label class="mi"><span class="grow">${l}</span><input type="checkbox" class="sw" data-act="apAuto" data-p="${k}" ${AP.auto[k]?'checked':''}></label>`).join('')}</div>`:''}`}
+ const nb=st===0?`<button class="btn p w" data-act="apGo" data-p="1">Read it</button>`:st===1?`<button class="btn p w" data-act="apGo" data-p="2">Make the plan</button>`:st===2?`<button class="btn p w" data-act="apRun">Run agent</button>`:'';
+ return{t:'Publish everywhere',h:`<div class="pad"><div class="row" style="gap:6px;margin-bottom:14px">${['Drop','Check','Plan','Run'].map((l,i)=>`<span class="stp ${i<st?'ok':i===st?'run':''}">${i+1}. ${l}</span>`).join('')}</div>${b}<div style="margin-top:16px">${nb}</div><p class="t2" style="margin-top:12px">Simulated: no real listings are created.</p></div>`}};
+function apTick(){const ks=Object.keys(AP.pl).filter(k=>AP.pl[k]);let i=0;const nx=()=>{if(i>=ks.length)return;const k=ks[i++];AP.st[k]='draft';if(NAV.v==='agpub')render(true);setTimeout(()=>{AP.st[k]=k==='bms'?'sub':'review';if(NAV.v==='agpub')render(true);nx()},900)};nx()}
+/* individual agent flows */
+function agMail(ids){const L=(ids&&ids.length?ids:[S.people[0]&&S.people[0].id]).map(P).filter(Boolean).slice(0,6);
+ sheet(`<div class="row" style="gap:10px"><span class="ix">${ic('mail',18)}</span><h3 class="grow" style="margin:0">Follow-up drafts</h3><span class="stp ok">${L.length} ready</span></div><p class="t2">Written from where and why you met. Open each in your mail app to send.</p>
+ ${L.map(p=>{const sub=`Great meeting you at ${p.met.split('·')[0].trim()}`;const body=`Hi ${first(p.n)},\n\nIt was good to meet you at ${p.met.split('·')[0].trim()}.${p.intent?` You mentioned you're ${p.intent.toLowerCase()} — happy to help where I can.`:''} Would you be open to a quick call next week?\n\nBest,\n${first(S.wallet[0].v)}`;
+  return `<div class="card" style="margin-top:10px"><div class="row" style="gap:10px">${av(p,32)}<div class="grow"><b>${esc(p.n)}</b><div class="t2">${esc(p.em)}</div></div></div><div class="t2" style="margin-top:8px"><b style="color:var(--ink)">${esc(sub)}</b></div><p style="white-space:pre-wrap;font-size:13.5px;margin:6px 0 10px">${esc(body)}</p><a class="btn sm p" target="_blank" rel="noopener" href="mailto:${esc(p.em)}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}" data-act="agSent" data-p="mail">Open in mail app</a></div>`}).join('')}`)}
+function agWA(id){const p=P(id)||S.people[0];const txt=`Hi ${first(p.n)}, great meeting you at ${p.met.split('·')[0].trim()}! Sharing my card: netwarc.example/${S.wallet[0].v.split(' ')[0].toLowerCase()}. Coffee next week?`;const ph=(p.ph||'').replace(/\D/g,'');
+ sheet(`<div class="row" style="gap:10px"><span class="ix" style="background:#1FA855;color:#fff">${ic('send',18)}</span><h3 class="grow" style="margin:0">WhatsApp message</h3></div><div class="row" style="gap:10px;margin-top:12px">${av(p,32)}<div class="grow"><b>${esc(p.n)}</b><div class="t2">${p.shared.includes('phone')?esc(p.ph):'No phone shared · WhatsApp will ask you to pick a chat'}</div></div></div>
+ <textarea class="in" id="waT" rows="4" style="margin-top:10px;height:auto;padding:12px">${esc(txt)}</textarea><a class="btn p w" style="margin-top:10px;background:#1FA855" target="_blank" rel="noopener" href="https://wa.me/${p.shared.includes('phone')?ph:''}?text=${encodeURIComponent(txt)}" data-act="agSent" data-p="wa">Open WhatsApp</a><p class="t2" style="margin-top:8px">You press send in WhatsApp. ${esc(bn())} never sends for you.</p>`)}
+const IMPF=[['title','Title','Founder & CEO'],['company','Company','NetwArc'],['tagline','Headline','Building consent-first networking · EMBA, Institute of Product Leadership'],['li','LinkedIn','linkedin.com/in/pravin-bhosale']];
+function agImp(src){src=src||'li';sheet(`<div class="row" style="gap:10px"><span class="ix">${ic('imp',18)}</span><h3 class="grow" style="margin:0">Import your profile</h3></div><div class="seg" style="margin-top:12px">${[['li','LinkedIn'],['blinq','Blinq'],['popl','Popl']].map(([k,l])=>`<button class="${src===k?'on':''}" data-act="agImpSrc" data-p="${k}">${l}</button>`).join('')}</div>
+ <p class="t2">The agent read your ${AGC[src][0]} profile and found these. Pick what to bring in.</p><div class="grp">${IMPF.map(([k,l,v])=>`<label class="mi"><span class="grow"><span class="t2">${l}</span><br><span style="font-weight:500">${esc(v)}</span></span><input type="checkbox" class="sw imf" data-k="${k}" checked></label>`).join('')}</div>
+ <button class="btn p w" style="margin-top:12px" data-act="agImpOk">Add to my identity</button><p class="t2" style="margin-top:8px">Simulated import. Nothing is changed until you tap add.</p>`)}
+Object.assign(ACT,{
+ askOpen:(el,id)=>{closeSheet();go('person',id)},
+ askCall:(el,id)=>{const p=P(id);toast(`Calling ${first(p.n)} · Simulated`)},
+ askMode:(el,k)=>{ASK.q=($('#askQ')||{}).value||ASK.q;ASK.mode=k;askSheet()},
+ askGo:()=>{const q=(($('#askQ')||{}).value||'').trim();ASK.q=q;if(!q)return toast('Say or type what you remember');$('#askR').innerHTML=askResults(q)},
+ askEx:(el,q)=>{ASK.q=q;$('#askQ').value=q;$('#askR').innerHTML=askResults(q)},
+ askListen:()=>askListen(),
+ agOpen:()=>{closeSheet();go('agents')},
+ agF:(el,k)=>{AGF=k;render(true)},
+ agFromAsk:(el,it)=>{const ids=ASK.last||[];const run=()=>{if(it==='pub'){closeSheet();AP.step=0;AP.st={};go('agpub')}else if(it==='mail')agMail(ids);else if(it==='wa')agWA(ids[0]||(askSearch(ASK.q).L[0]||{p:{}}).p.id);else if(it==='imp')agImp();else{closeSheet();go('agents')}};agNeed(run)},
+ agTrial:(el,p)=>{AG().plan='trial';save();toast('Agents trial started · 14 days');if(p==='go'&&AGNEXT){const f=AGNEXT;AGNEXT=null;f();return}closeSheet();render(true)},
+ agPrice:()=>sheet(`<h3>Agents pricing</h3><div class="grp"><div class="mi"><span class="grow"><b>Individuals</b><br><span class="t2">Part of Pro with Agents · follow-ups, WhatsApp, imports, nudges</span></span><b>₹199/mo</b></div><div class="mi"><span class="grow"><b>Organisers & teams</b><br><span class="t2">Per seat · publish everywhere, ticket sync, lead router, reports</span></span><b>₹99/seat/mo</b></div></div><p class="t2" style="margin-top:10px">Placeholder prices. Every plan starts with a 14-day trial.</p><button class="btn p w" style="margin-top:12px" data-act="agTrial">Start trial</button>`),
+ agSetup:(el,id)=>agSetupSheet(id),
+ agDeploy:(el,id)=>agNeed(()=>{const a=agDeploy(id);closeSheet();toast(`${a.n} deployed`);if(id==='pub'){AP.step=0;AP.st={};go('agpub')}else render(true)}),
+ agRun:(el,id)=>agNeed(()=>{if(id==='pub'){closeSheet();AP.step=0;AP.st={};go('agpub')}else if(id==='mail')agMail(S.people.filter(p=>p.d<=21).map(p=>p.id));else if(id==='wa')agWA();else agImp()}),
+ agCustom:()=>{const d=(($('#agD')||{}).value||'').trim();if(!d)return toast('Describe what the agent should do');agNeed(()=>{const it=askIntent(d)||'new';const map={pub:'pub',mail:'mail',wa:'wa',imp:'imp'};const tid=map[it]||'nudge';const t=AGT.find(x=>x.id===tid);const a=agDeploy(tid,d.length>42?d.slice(0,40)+'…':d,t.tr);
+  sheet(`<div class="row" style="gap:10px"><span class="ix">${ic('bot',18)}</span><h3 class="grow" style="margin:0">Agent created</h3><span class="stp ok">Running</span></div><p class="t2">“${esc(d)}”</p><div class="grp"><div class="mi"><span class="grow"><span class="t2">Trigger</span><br><b>${esc(t.tr)}</b></div></div><div class="mi"><span class="grow"><span class="t2">Steps</span><br><b>${esc(t.d)}</b></span></div><div class="mi"><span class="grow"><span class="t2">Approval</span><br><b>Asks you before sending or publishing</b></span></div></div><div class="h3">Apps it uses</div><div class="chips wrap">${t.tools.map(agChip).join('')}</div><button class="btn p w" style="margin-top:14px" data-act="close">Done</button>`);render(true)})},
+ agView:(el,id)=>{const a=AG().list.find(x=>x.id===id);const t=AGT.find(x=>x.id===a.t);const lg=AG().log.filter(l=>l.a===id);sheet(`<div class="row" style="gap:10px"><span class="ix">${ic(t.ic,18)}</span><h3 class="grow" style="margin:0">${esc(a.n)}</h3><span class="stp ${a.on?'ok':''}">${a.on?'Running':'Paused'}</span></div><p class="t2">${esc(t.d)}</p><div class="h3">Activity</div><div class="grp">${lg.map(l=>`<div class="mi"><span class="grow">${esc(l.t)}</span><span class="t2">${new Date(l.ts).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</span></div>`).join('')}</div>
+  <div class="row" style="gap:8px;margin-top:14px"><button class="btn grow" data-act="agToggle" data-p="${id}">${a.on?'Pause':'Resume'}</button><button class="btn grow" data-act="agDel" data-p="${id}">Remove</button></div>`)},
+ agToggle:(el,id)=>{const a=AG().list.find(x=>x.id===id);a.on=a.on?0:1;AG().log.unshift({a:id,t:a.on?'Resumed':'Paused',ts:Date.now()});save();closeSheet();render(true)},
+ agDel:(el,id)=>{const A=AG();A.list=A.list.filter(x=>x.id!==id);save();closeSheet();toast('Agent removed');render(true)},
+ agConn:(el,k)=>{const A=AG();A.conn[k]=A.conn[k]?0:1;save();toast(A.conn[k]?`${AGC[k][0]} connected via MCP · Simulated`:`${AGC[k][0]} disconnected`);if($('#sheet').classList.contains('on')){el.outerHTML=agChip(k)}else render(true)},
+ agSent:(el,k)=>{try{if(el.href){if(el.href.startsWith('mailto:'))location.href=el.href;else window.open(el.href,'_blank','noopener')}}catch(e){}const A=AG();A.log.unshift({a:(A.list.find(x=>x.t===k)||{}).id,t:k==='wa'?'Opened WhatsApp with a draft':'Opened a follow-up email',ts:Date.now()});const a=A.list.find(x=>x.t===k);if(a)a.runs++;save()},
+ agImpSrc:(el,k)=>agImp(k),
+ agImpOk:()=>{const ks=[...document.querySelectorAll('.imf')].filter(x=>x.checked).map(x=>x.dataset.k);ks.forEach(k=>{const v=IMPF.find(f=>f[0]===k)[2];if(k==='tagline')S.tagline=v;else{const w=S.wallet.find(f=>f.k===k);if(w)w.v=v}});const a=AG().list.find(x=>x.t==='imp');if(a)a.runs++;save();closeSheet();toast(`${ks.length} field${ks.length===1?'':'s'} added to your identity`);render(true)},
+ apDrop:()=>{AP.file='convergence-2027-brochure.pdf';render(true)},
+ apGo:(el,i)=>{if($('#apT'))AP.txt=$('#apT').value;AP.step=+i;render()},
+ apPl:(el,k)=>{AP.pl[k]=el.checked?1:0;if(el.checked&&!AG().conn[k]){AG().conn[k]=1;toast(`${AGC[k][0]} connected via MCP · Simulated`)}save()},
+ apRun:()=>{AP.step=3;Object.keys(AP.pl).forEach(k=>{if(AP.pl[k])AP.st[k]='plan'});const a=AG().list.find(x=>x.t==='pub')||agDeploy('pub');a.runs++;AG().log.unshift({a:a.id,t:'Publishing Convergence 2027',ts:Date.now()});save();render();apTick()},
+ apOk:(el,k)=>{AP.st[k]='live';toast(`Live on ${AGC[k][0]}`);render(true)},
+ apPrev:(el,k)=>sheet(`<div style="height:110px;border-radius:14px;background:linear-gradient(135deg,#E8552E,#5B2BB5)"></div><h3 style="margin-top:12px">Convergence 2027</h3><div class="t2">Sun 14 Nov 2027 · CMR Institute of Technology, Bengaluru</div><p>Talks, workshops, a startup showcase and networking powered by NetwArc.</p><div class="grp">${[['Early bird','₹1,499'],['Standard','₹2,499'],['Founders pass','₹4,999']].map(([a,b])=>`<div class="mi"><span class="grow">${a}</span><b>${b}</b></div>`).join('')}</div><p class="t2">Draft listing for ${AGC[k][0]}</p><button class="btn p w" style="margin-top:10px" data-act="apOkS" data-p="${k}">Approve and publish</button>`),
+ apOkS:(el,k)=>{closeSheet();ACT.apOk(el,k)},
+ apAuto:(el,k)=>{AP.auto[k]=el.checked?1:0;toast(el.checked?'Automation on':'Automation off')}});
+
+function start(d){S=(d&&d.v===2)?d:load();{const th=S.theme||'light';if(th==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=th}if(!S.done)S.done=[];S.people.forEach(ensureMo);if(!S.mail)S.mail=seedMail();if(!S.bag)S.bag=[];if(!S.plan)S.plan='free';try{migrateProf()}catch(e){console.warn(e)}try{if(!S.agV){S.agV=1;if(!S.people.some(p=>p.id==='bf'))S.people.push(mkp('bf','Rahul Verma','Relationship Manager','Bajaj Finance',['blrf'],'Fintech meetup, Koramangala',61,45,'qr','Offering loans to early-stage startups',null,0,'Can help with working-capital loans.'))}}catch(e){}try{const fixH=L=>(L||[]).forEach(c=>{if(c.id==='conv'&&!c.host)c.host={by:'Convergence organisers',att:2140,how:'Joined by scanning the entry QR'}});fixH(S.circles);Object.values(S.pst||{}).forEach(t=>fixH(t.circles))}catch(e){}if(S.onb&&S.seenVer!==APPV)setTimeout(whatsNew,900);if(!S.inbox){S.inbox=seedInbox();S.notifs.unshift({id:'x0',ic:'mail',t:'<b>Ananya Rao</b> sent you a note: Offsite pilot dates',ts:Date.now()-5*3600e3,r:0,act:['go','inbox']})}window.claude?.hot?.snapshot?.(()=>S);render();if(!S.onb){OB=0;onb()}}
 window.NW={tab,go,back,ACT,O,closeSheet,drawPeople,toast,canBack:()=>NAV.st.length>0,cur:()=>NAV.v,get S(){return S}};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
