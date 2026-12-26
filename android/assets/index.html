@@ -1335,8 +1335,9 @@ function drawTour(el,st){const ph=$('#ph').getBoundingClientRect(),r=el.getBound
 function endTour(){TRT.forEach(clearTimeout);TR=null;const o=$('#tour');o.className='';o.innerHTML='';S.toured=1;save();tab('pulse');if(S.seenVer!==APPV)setTimeout(whatsNew,500)}
 
 /* ================= WHAT'S NEW ================= */
-const APPV='0.26';
+const APPV='0.27';
 const CHANGES=[
+ {v:'0.27',d:'26 Dec 2026',t:'New feature tour',n:['The narrated feature tour is rebuilt for v0.25: 37 chapters, about 7 minutes','New chapters: profiles, event circles, waves, search, meetings, events, organiser plans, partner dashboard, Event Studio with brands, Ask and Agents','The tour now refreshes every five versions'],g:['watch','watch','watch'],b:'The tour was last made at v0.9 and missed sixteen versions of features.'},
  {v:'0.26',d:'26 Dec 2026',t:'Make the assistant yours',n:['The colours and the icon inside the button now follow what you do too: code for tech, a pen for creatives, a chart for business, a rocket for founders, a cap for students','Customise it: pick any shape, colour (or your own) and icon','Upload a logo, photo or your own design to fill the shape'],g:['ask','ask','ask'],b:'Only the shape changed; the colour and the icon stayed the same.'},
  {v:'0.25',d:'26 Dec 2026',t:'Assistant look follows what you do',n:['Fixed: changing what you do (in the welcome journey or Replay welcome tour) now changes the assistant button’s shape and colours straight away','On your work profile the button keeps your shape and switches to work colours'],g:['settings','ask'],b:'The button kept the same shape and colours after you changed what you do.'},
  {v:'0.24',d:'26 Dec 2026',t:'A smaller, personal assistant button',n:['The floating button is smaller, and its shape and colours match what you do: a hexagon for tech, a soft blob for creatives, a squircle for business, a drop for founders, a planet for students','On your work profile it switches to a work look. Tap the shape inside Ask to pick any look','Ask is one field now: type, or tap the mic inside it to speak'],g:['ask','ask','ask'],b:'The button was large and looked the same for everyone, and Ask split typing and speaking into separate modes.'},
@@ -1376,6 +1377,7 @@ function tryGo(sp){closeSheet();const [k,a,b]=sp.split(':');
  else if(k==='settings')go('settings');
  else if(k==='ct'){CT=a;go('connectors')}
  else if(k==='list'){O.cv='list';tab('circles')}
+ else if(k==='watch'){watch();return}
  else if(k==='ask'){askSheet(a==='demo'?ASK_EX[0]:'');return}
  else if(k==='agf'){AGF=a;go('agents')}
  else if(k==='studio'){if(a&&a!==ES.type)ACT.esType(null,a);ES.step=+b||0;go('studio')}}
@@ -1389,7 +1391,7 @@ function whatsNew(){S.seenVer=APPV;save();const c=CHANGES[0];
  <button class="btn p w" style="margin-top:12px" data-act="close">Nice</button>`);const nb=document.querySelector('#nav .newdot');if(nb)nb.remove()}
 
 /* ================= FEATURE VIDEO ================= */
-const CH=[[0, "NetwArc, the app"], [10, "Sign up in a minute"], [26, "A welcome tour written for you"], [48, "What’s new, every version"], [58, "Pulse, your home"], [68, "Your moves"], [83, "Circle: everyone, in orbit"], [96, "Circles and Event mode"], [106, "All your connections"], [116, "Why you met"], [126, "Moments, in the order you met"], [145, "Message without the noise"], [158, "Inbox: notes, not chats"], [168, "Email signatures for every inbox"], [184, "Connect: share your card"], [199, "Scan, check in, consent"], [215, "Radar"], [225, "Consent ledger"], [235, "Identity wallet and personas"], [245, "Imports and portfolio"], [255, "Leads and CRM"], [265, "Productivity"], [275, "Shop: cards, rings, tags, covers"], [291, "Plans"], [301, "Settings, names and dark mode"], [313, "You own your information"]];
+const CH=[[0, "NetwArc, the app"], [10, "Sign up in a minute"], [29, "A welcome tour written for you"], [51, "What’s new, every version"], [61, "Pulse, your home"], [71, "Your moves"], [84, "Circle: everyone, in orbit"], [96, "Circles and Event mode"], [106, "All your connections"], [116, "Why you met"], [126, "Moments: every meeting, logged"], [142, "Message without the noise"], [155, "Inbox: notes, not chats"], [165, "Email signatures for every inbox"], [181, "Connect: share your card"], [195, "Scan, check in, consent"], [210, "Radar"], [220, "Consent ledger"], [230, "Identity wallet and personas"], [240, "Imports and portfolio"], [250, "Leads and CRM"], [260, "Productivity"], [270, "Shop: cards, rings, tags, covers"], [285, "Plans"], [295, "Settings, names and dark mode"], [307, "Personal and work profiles"], [317, "Event circles: people you met"], [327, "Wave, with a reason"], [337, "Search everyone"], [347, "Meetings and cards in calls"], [357, "Events and tickets"], [367, "For organisers: ten ways to pay"], [377, "Partner dashboard"], [387, "Event Studio, with brands"], [398, "Ask: find anyone from what you remember"], [413, "Agents"], [432, "You own your information"]];
 function watch(){sheet(`<h3>Feature tour</h3><p class="t2">Every feature, start to finish, with narration and captions.</p>
  <video id="tv" controls playsinline preload="metadata" src="tour.mp4" style="width:100%;aspect-ratio:16/9;border-radius:18px;background:#000;margin-top:10px"></video>
  <div id="tverr" class="t2" hidden style="margin-top:8px">The video file isn’t available in this view.</div>
