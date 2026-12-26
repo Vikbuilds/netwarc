@@ -1328,8 +1328,9 @@ function drawTour(el,st){const ph=$('#ph').getBoundingClientRect(),r=el.getBound
 function endTour(){TRT.forEach(clearTimeout);TR=null;const o=$('#tour');o.className='';o.innerHTML='';S.toured=1;save();tab('pulse');if(S.seenVer!==APPV)setTimeout(whatsNew,500)}
 
 /* ================= WHAT'S NEW ================= */
-const APPV='0.24';
+const APPV='0.25';
 const CHANGES=[
+ {v:'0.25',d:'26 Dec 2026',t:'Assistant look follows what you do',n:['Fixed: changing what you do (in the welcome journey or Replay welcome tour) now changes the assistant button’s shape and colours straight away','On your work profile the button keeps your shape and switches to work colours'],g:['settings','ask'],b:'The button kept the same shape and colours after you changed what you do.'},
  {v:'0.24',d:'26 Dec 2026',t:'A smaller, personal assistant button',n:['The floating button is smaller, and its shape and colours match what you do: a hexagon for tech, a soft blob for creatives, a squircle for business, a drop for founders, a planet for students','On your work profile it switches to a work look. Tap the shape inside Ask to pick any look','Ask is one field now: type, or tap the mic inside it to speak'],g:['ask','ask','ask'],b:'The button was large and looked the same for everyone, and Ask split typing and speaking into separate modes.'},
  {v:'0.23',d:'26 Dec 2026',t:'Ask and Agents, in one floating orb',n:['A glowing orb floats over every screen. Drag it anywhere; it docks to the nearest edge','Ask: type or speak what you remember (“someone from Bajaj Finance I met 2 months ago”) and get the matching people, with why each matched','Agents: create one by describing it, or deploy a ready-made one. Every agent asks before it sends or publishes','For organisers and teams: Publish everywhere drops your event once and lists it on Luma, BookMyShow, Eventbrite, LinkedIn Events and more, then keeps tickets in sync','For you: follow-up email drafts, WhatsApp messages ready to send, and profile import from LinkedIn, Blinq or Popl','Agents are paid: ₹199 a month for individuals, ₹99 per seat for organisers and teams (placeholder prices, 14-day trial)'],g:['ask','ask:demo','go:agents','agf:org','agf:you','go:agents'],b:'Finding someone meant scrolling, and repetitive work like listing events or writing follow-ups was all manual.'},
  {v:'0.22',d:'23 Dec 2026',t:'Concerts and brand deals in Event Studio',n:['Event Studio now starts with what you’re planning: a conference, community or exhibition, or a concert, show or screening','Concerts get their own audiences (by music and film taste), bigger venues and merch','New Brands step: brands matched to your audience with a fit score; pick a package for each (title sponsor, stage branding, booth, app challenge, merch, perk)','The quote shows brand income you’d keep and your net cost or profit; NetwArc takes 15% only when a deal closes','Host an event is now in Me › Events too, for creators and everyone'],g:['studio:biz:0','studio:show:1','studio:show:3','studio:show:6','tab:me'],b:'Event Studio only planned costs, and only for business events.'},
@@ -1402,11 +1403,11 @@ Object.assign(ACT,{
  plan:(el,id)=>{const p=PLANS.find(x=>x.id===id);sheet(`<h3>${p.m?'Upgrade to '+p.n:'Switch to Free'}</h3><p class="t2">${p.m?`${fmt(BILL==='m'?p.m:p.y)} ${BILL==='m'?'a month':'a year'}${p.per||''}. Cancel anytime from this screen.`:'You keep your data. Paid features pause at the end of the period.'}</p><div class="grp" style="margin-top:12px">${p.x.map(x=>`<div class="mi">${ic('check',16)}<span class="grow">${x}</span></div>`).join('')}</div><button class="btn p w" style="margin-top:16px" data-act="planYes" data-p="${id}">Confirm <span class="sim" style="color:inherit;border-color:currentColor">Simulated</span></button>`)},
  planYes:(el,id)=>{S.plan=id;closeSheet();toast(`You’re on ${PLANS.find(x=>x.id===id).n}`);render(true)},
  tourNext:()=>{TR.i++;tourStep()},tourBack:()=>{TR.i=Math.max(0,TR.i-1);tourStep()},tourEnd:()=>endTour(),
- tourAs:(el,k)=>{S.bg=k;closeSheet();startTour()},
+ tourAs:(el,k)=>{S.bg=k;S.orbLook=null;save();closeSheet();try{orbPlace()}catch(e){}startTour()},
  tourPick:()=>sheet(`<h3>Replay the welcome tour</h3><p class="t2">The tour is written for what you do. Pick one to see its style.</p><div class="grp" style="margin-top:12px">${BGS.map(([k,l])=>`<button class="mi" data-act="tourAs" data-p="${k}"><span class="grow">${l}</span>${S.bg===k?'<span class="tag k">You</span>':''}${ic('chev',16)}</button>`).join('')}</div>`),
  whatsNew,watch,
  seek:(el,t)=>{const v=$('#tv');if(!v)return;v.currentTime=+t;v.play().catch(()=>{})},
- obBg:(el,k)=>{S.bg=k;document.querySelectorAll('[data-act=obBg]').forEach(b=>b.classList.toggle('on',b.dataset.p===k))},
+ obBg:(el,k)=>{S.bg=k;S.orbLook=null;document.querySelectorAll('[data-act=obBg]').forEach(b=>b.classList.toggle('on',b.dataset.p===k))},
  /* signatures */
  newSig:()=>{const id='g'+uid();S.mail.sigs.push({id,n:'New signature',st:'classic',col:'#111214',nl:'netwarc',title:1,company:1,phone:0,card:1,li:0,site:0,line:''});go('sig',id)},
  sigSet:(el,k)=>{SIG(NAV.p)[k]=el.checked?1:0;render(true)},sigSt:(el,k)=>{SIG(NAV.p).st=k;render(true)},sigCol:(el,c)=>{SIG(NAV.p).col=c;render(true)},sigNl:(el,k)=>{SIG(NAV.p).nl=k;render(true)},
@@ -2150,8 +2151,9 @@ function migrateProf(){if(S.profV===2)return;S.profV=2;if(!S.acct||!S.acct.works
 /* ---------- Ask (AI search) + Agents, behind one floating orb ---------- */
 const ASK={q:'',last:null};
 const OLOOK={tech:['hex','#6C7BFF','#3B3FD0','Builder','Tech & engineering'],creative:['blob','#FF8A6B','#D6408F','Maker','Creative & design'],business:['squircle','#2BAA74','#0E6A45','Dealmaker','Business & sales'],founder:['drop','#FFB52E','#E0621C','Founder','Founder'],student:['planet','#4CC3FF','#2563EB','Learner','Student'],other:['pebble','#55575F','#16171A','Classic','Something else'],work:['work','#3E5C8A','#1C2E4A','Work','Your work profile']};
-const olKey=()=>S.orbLook&&OLOOK[S.orbLook]?S.orbLook:ENT()?'work':(OLOOK[S.bg]?S.bg:'other');
-const olVars=k=>{const L=OLOOK[k];return `--o1:${L[1]};--o2:${L[2]}`};
+const olKey=()=>S.orbLook&&OLOOK[S.orbLook]?S.orbLook:(OLOOK[S.bg]?S.bg:'other');
+const olWork=k=>ENT()&&!S.orbLook&&k===olKey();
+const olVars=k=>{const L=olWork(k)?OLOOK.work:OLOOK[k];return `--o1:${L[1]};--o2:${L[2]}`};
 const omini=(sz,k)=>{k=k||olKey();return `<span class="omini oshape" data-shape="${OLOOK[k][0]}" style="${olVars(k)};width:${sz}px;height:${sz}px">${ic('spark',Math.round(sz*.5))}</span>`};
 const ASK_EX=['Someone I connected with 2 months ago works at Bajaj Finance','People I met at Convergence','Founders I met recently','The investor from the founder lounge','Who was hiring engineers?'];
 const ASK_STOP=new Set('someone somebody connected connect connection connections with who whom works work working worked at the event events met meet meeting recently months month ago could would share list contacts contact please me my person people that from show find give get he she they him her his their name names remember dont don\'t do did guy girl one two three four five six of and in a an for is was about around some what which whose company it this last week weeks year years day days can you all there been time recent just simply i we our us to on had has have also maybe think like any those these them was were are am be lately today yesterday by via named called'.split(' '));
@@ -2198,7 +2200,7 @@ function askListen(){const box=$('#askIn'),q=$('#askQ');if(!box)return;const SR=
  try{ASR=new SR();ASR.lang='en-IN';ASR.interimResults=true;let fin='';ASR.onresult=e=>{fin=[...e.results].map(r=>r[0].transcript).join(' ');q.value=fin};ASR.onerror=()=>{ASR=null;fake()};ASR.onend=()=>{if(!fin)return;stop();askBtn(true);ACT.askGo()};ASR.start()}catch(e){fake()}}
 /* floating, draggable orb */
 function orbPlace(){const ph=$('#ph');let o=$('#orb');if(!o){o=document.createElement('button');o.id='orb';o.setAttribute('aria-label','Ask NetwArc or run an agent. Drag to move.');ph.appendChild(o);orbDrag(o)}
- const k=olKey();if(o.dataset.k!==k){o.dataset.k=k;o.className='oshape';o.dataset.shape=OLOOK[k][0];o.setAttribute('style',olVars(k));o.innerHTML=ic('spark',22)}
+ const k=olKey(),ck=k+(ENT()?'w':'');if(o.dataset.k!==ck){o.dataset.k=ck;o.className='oshape';o.dataset.shape=OLOOK[k][0];o.setAttribute('style',olVars(k));o.innerHTML=ic('spark',22)}
  const hide=['call','evapp'].includes(NAV.v)||!S.onb;o.style.display=hide?'none':'grid';if(hide)return;
  const W=ph.clientWidth,H=ph.clientHeight,st=S.orb||(S.orb={side:'r',y:H-190});const y=Math.max(70,Math.min(H-150,st.y));o.style.top=y+'px';o.style.left=(st.side==='l'?14:W-60)+'px'}
 function orbDrag(o){let sx,sy,ox,oy,mv=false,id=null;
@@ -2270,7 +2272,7 @@ function agImp(src){src=src||'li';sheet(`<div class="row" style="gap:10px"><span
 Object.assign(ACT,{
  askOpen:(el,id)=>{closeSheet();go('person',id)},
  askCall:(el,id)=>{const p=P(id);toast(`Calling ${first(p.n)} · Simulated`)},
- olPick:()=>{ASK.q=($('#askQ')||{}).value||ASK.q;const cur=olKey();sheet(`<h3>Your assistant’s look</h3><p class="t2">It starts from what you told us you do${ENT()?' and switches on your work profile':''}. Pick any look you like.</p><div class="aggrid" style="grid-template-columns:repeat(3,1fr)">${Object.keys(OLOOK).filter(k=>k!=='work'||ENT()).map(k=>`<button class="olook${cur===k?' on':''}" data-act="olSet" data-p="${k}">${omini(44,k)}<span>${OLOOK[k][3]}</span><span class="t2" style="font-size:11px;text-align:center">${OLOOK[k][4]}</span></button>`).join('')}</div>${S.orbLook?'<button class="btn w" style="margin-top:12px" data-act="olSet" data-p="">Match what I do again</button>':''}<button class="btn p w" style="margin-top:8px" data-act="olBack">Back to Ask</button>`)},
+ olPick:()=>{ASK.q=($('#askQ')||{}).value||ASK.q;const cur=olKey();sheet(`<h3>Your assistant’s look</h3><p class="t2">Its shape comes from what you told us you do${ENT()?', in work colours on your work profile':''}. Pick any look you like.</p><div class="aggrid" style="grid-template-columns:repeat(3,1fr)">${Object.keys(OLOOK).filter(k=>k!=='work'||ENT()).map(k=>`<button class="olook${cur===k?' on':''}" data-act="olSet" data-p="${k}">${omini(44,k)}<span>${OLOOK[k][3]}</span><span class="t2" style="font-size:11px;text-align:center">${OLOOK[k][4]}</span></button>`).join('')}</div>${S.orbLook?'<button class="btn w" style="margin-top:12px" data-act="olSet" data-p="">Match what I do again</button>':''}<button class="btn p w" style="margin-top:8px" data-act="olBack">Back to Ask</button>`)},
  olSet:(el,k)=>{S.orbLook=k||null;save();orbPlace();ACT.olPick()},
  olBack:()=>askSheet(),
  askGo:()=>{const q=(($('#askQ')||{}).value||'').trim();ASK.q=q;if(!q)return toast('Say or type what you remember');$('#askR').innerHTML=askResults(q)},
