@@ -6,9 +6,9 @@ Consent-first networking app: share exactly the details you choose by NFC tap or
 
 | Folder | What it is |
 | --- | --- |
-| `prototype/` | The clickable app prototype (version 0.25). Open `index.html` in a browser, ideally at phone width. `tour.mp4` is the in-app feature video. |
+| `prototype/` | The clickable app prototype (version 0.26). Open `index.html` in a browser, ideally at phone width. `tour.mp4` is the in-app feature video. |
 | `android/` | Android app shell (WebView) that wraps the prototype, with native NFC writing, camera, file picker and back button. See `android/README.md`. |
-| `releases/` | Ready-to-install Android build (`NetwArc-prototype-0.25.apk`). |
+| `releases/` | Ready-to-install Android build (`NetwArc-prototype-0.26.apk`). |
 | `website/` | Marketing site with the waitlist and survey (deployed on Netlify). |
 | `video-tools/` | Scripts used to film and narrate the feature tour video. |
 
